@@ -1,0 +1,9 @@
+{
+  "name": "wbs-demo-sempro",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "uji": "node --test tests/uji_kripto.mjs"
+  }
+}

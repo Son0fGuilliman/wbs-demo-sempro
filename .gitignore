@@ -1,0 +1,12 @@
+# kunci dan data lokal: JANGAN pernah diunggah
+kunci/
+*.kunci.json
+*.db
+*.db-journal
+
+# Python dan Node
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+node_modules/

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kunci | Demo WBS</title>
+  <link rel="icon" href="data:,">
+  <!-- Tampilan bersama dibuat Zacky di css/gaya.css. -->
+  <link rel="stylesheet" href="css/gaya.css">
+  <style>
+    /* Hanya tata letak khusus halaman ini. */
+    .kunci { max-width: 44rem; margin: 0 auto; padding: 1.5rem; font-family: system-ui, sans-serif; line-height: 1.5; }
+    .kunci section { border-top: 1px solid #8a8a8a; padding: 1rem 0; }
+    .kunci label { display: block; margin-top: .75rem; font-weight: 600; }
+    .kunci .baris label { display: inline; font-weight: 400; }
+    .kunci input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; }
+    .kunci button { margin: .75rem .5rem 0 0; padding: .55rem 1rem; font: inherit; }
+    .kunci .baris { margin-top: .75rem; }
+    .kunci code { overflow-wrap: anywhere; }
+    .kunci [role=status] { min-height: 1.5em; font-weight: 600; }
+  </style>
+</head>
+<body>
+<main class="kunci">
+  <h1>Kunci</h1>
+  <p>Kedua kunci dibuat di browser ini. Server hanya menerima kunci publiknya.</p>
+  <p id="keadaan-server" role="status">Memeriksa server…</p>
+
+  <section aria-labelledby="judul-buat">
+    <h2 id="judul-buat">1. Buat kunci</h2>
+    <form id="form-buat">
+      <label for="sandi-rekap">Passphrase kunci rekap (paling sedikit 12 karakter)</label>
+      <input id="sandi-rekap" type="password" minlength="12" required autocomplete="new-password">
+      <label for="sandi-laporan">Passphrase kunci laporan (paling sedikit 12 karakter)</label>
+      <input id="sandi-laporan" type="password" minlength="12" required autocomplete="new-password">
+      <div class="baris">
+        <input id="tampilkan" type="checkbox"> <label for="tampilkan">Tampilkan passphrase</label>
+      </div>
+      <button id="tombol-buat">Buat kunci</button>
+    </form>
+    <p id="pesan-buat" role="status"></p>
+  </section>
+
+  <section id="bagian-simpan" aria-labelledby="judul-simpan" hidden>
+    <h2 id="judul-simpan">2. Unduh berkas kunci</h2>
+    <p>Unduh keduanya. Tanpa berkas dan passphrase ini, data tidak dapat dibuka lagi.</p>
+    <button id="unduh-rekap" type="button">Unduh rekap.kunci.json</button>
+    <button id="unduh-laporan" type="button">Unduh laporan.kunci.json</button>
+    <p>Sidik jari kunci rekap: <code id="sidik-rekap"></code></p>
+    <p>Sidik jari kunci laporan: <code id="sidik-laporan"></code></p>
+  </section>
+
+  <section id="bagian-kirim" aria-labelledby="judul-kirim" hidden>
+    <h2 id="judul-kirim">3. Kirim kunci publik ke server</h2>
+    <button id="tombol-kirim" type="button" disabled>Kirim kunci publik</button>
+    <p id="pesan-kirim" role="status">Unduh kedua berkas kunci terlebih dahulu.</p>
+  </section>
+
+  <section aria-labelledby="judul-periksa">
+    <h2 id="judul-periksa">Periksa berkas kunci</h2>
+    <p>Pakai bagian ini sebelum presentasi untuk memastikan berkas dan passphrase masih benar.</p>
+    <form id="form-periksa">
+      <label for="berkas">Berkas kunci</label>
+      <input id="berkas" type="file" accept=".json,application/json" required>
+      <label for="sandi-periksa">Passphrase</label>
+      <input id="sandi-periksa" type="password" required autocomplete="off">
+      <button>Periksa</button>
+    </form>
+    <p id="pesan-periksa" role="status"></p>
+  </section>
+</main>
+<script type="module" src="js/kunci.js"></script>
+</body>
+</html>
