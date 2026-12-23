@@ -70,6 +70,21 @@ test("rekap 75 laporan acak sama dengan hitungan biasa", () => {
   assert.deepEqual(X, harapan);
 });
 
+test("dekripsi CRT sama dengan rumus dasar Paillier", () => {
+  const { n, p, q } = kunci;
+  const n2 = n * n;
+  // Rumus dasar dengan lambda = (p-1)(q-1), sehingga mu = lambda^-1 mod n.
+  // Dicek tanpa menghitung mu: L(C^lambda mod n^2) = M * lambda mod n.
+  const lambda = (p - 1n) * (q - 1n);
+  // 0 dan n-1 adalah tepi rentang. p dan q membuat salah satu bagian CRT nol.
+  const pesan = [0n, 1n, p, q, n - 1n, n / 3n];
+  const ct = enkripsiCounter(pesan, siapkanAcak(n, pesan.length), n);
+  const M = dekripsiRekap(ct, kunci);
+  assert.deepEqual(M, pesan);
+  const x = pangkatMod(dariHex(ct[5]), lambda, n2);
+  assert.equal((x - 1n) / n, (M[5] * lambda) % n);
+});
+
 test("dua laporan yang sama menghasilkan ciphertext berbeda", () => {
   assert.notDeepEqual(enkripsi(1, 6), enkripsi(1, 6));
 });

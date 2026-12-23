@@ -166,7 +166,18 @@ export function enkripsiCounter(m, acak, n) {
   });
 }
 
-// Dekripsi hasil agregasi: M = L(C^lambda mod n^2) * mu mod n, L(x) = (x-1)/n.
+// Menghitung M mod p = L(C^(p-1) mod p^2) * h mod p, dengan L(x) = (x-1)/p.
+// `h` adalah invers dari -q mod p, `lain` adalah prima yang satunya.
+function dekripsiModPrima(p, lain) {
+  const p2 = p * p;
+  const h = inversMod(p - (lain % p), p);
+  return (C) => (((pangkatMod(C, p - 1n, p2) - 1n) / p) * h) % p;
+}
+
+// Dekripsi hasil agregasi. Hasilnya sama dengan rumus dasar Paillier,
+// M = L(C^lambda mod n^2) * mu mod n, tetapi dihitung terpisah untuk p dan q,
+// lalu digabung dengan Chinese Remainder Theorem (CRT). Bilangannya setengah
+// lebih pendek, sehingga lebih cepat.
 export function dekripsiRekap(ctAgregasi, kunci) {
   if (typeof kunci?.p !== "bigint" || typeof kunci?.q !== "bigint") {
     throw new Error("Ini bukan kunci rekap.");
@@ -174,15 +185,17 @@ export function dekripsiRekap(ctAgregasi, kunci) {
   const { p, q } = kunci;
   const n = p * q;
   const n2 = n * n;
-  const lambda = ((p - 1n) * (q - 1n)) / fpb(p - 1n, q - 1n);
-  const mu = inversMod(lambda, n);
+  const modP = dekripsiModPrima(p, q);
+  const modQ = dekripsiModPrima(q, p);
+  const inversP = inversMod(p, q);
   return ctAgregasi.map((hex) => {
     const C = dariHex(hex);
     if (C <= 0n || C >= n2 || fpb(C, n) !== 1n) {
       throw new Error("Kunci rekap tidak cocok dengan data ini.");
     }
-    const x = pangkatMod(C, lambda, n2);
-    return (((x - 1n) / n) * mu) % n;
+    const Mp = modP(C);
+    const selisih = (((modQ(C) - Mp) % q) + q) % q;     // tidak boleh negatif
+    return Mp + p * ((selisih * inversP) % q);
   });
 }
 
