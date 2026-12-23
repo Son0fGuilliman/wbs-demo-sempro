@@ -11,7 +11,7 @@ Demo ini hanya untuk data sintetis.
 | Enkripsi dan dekripsi | `web/js/kripto.js`, `web/js/pekerja.js` | Azmi | Selesai dan lulus uji |
 | Halaman Kunci | `web/kunci.html`, `web/js/kunci.js` | Azmi | Selesai dan tersambung ke server |
 | Server, basis data, data sintetis | `server/`, `skrip/` | Marsell | Selesai dan lulus uji |
-| Halaman Awal, Pelapor, UIA, Isi Server | `web/` | Zacky | Belum dibuat |
+| Halaman Awal, Pelapor, UIA, Isi Server | `web/` | Zacky | Selesai dibuat, menunggu diperiksa Zacky dan uji manual di `tests/uji_alur.md` |
 
 ## Yang perlu dipasang
 
@@ -49,6 +49,8 @@ py -3.12 -m venv .venv
    node skrip/isi_data.mjs
    ```
 
+4. Buka `http://localhost:8000`. Buka halaman Pelapor, UIA, dan Isi Server di tab yang berbeda, karena kunci di halaman UIA dilupakan saat tab itu pindah halaman atau dimuat ulang.
+
 Jangan membuka berkas HTML dengan klik dua kali, karena enkripsi *browser* hanya berjalan di localhost atau HTTPS.
 
 Untuk mengulang demo:
@@ -67,6 +69,11 @@ Perintah pertama menghapus laporan dan rekap. Perintah kedua ikut menghapus kunc
 ```
 
 Uji ini memakai basis data sementara, jadi data demo tidak berubah.
+
+## Menguji seluruh alur
+
+Ikuti daftar periksa di `tests/uji_alur.md`.
+
 ## Contoh pemakaian untuk halaman lain
 
 Halaman Pelapor:
