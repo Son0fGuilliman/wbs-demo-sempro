@@ -9,8 +9,8 @@ Demo ini hanya untuk data sintetis.
 | Bagian | Berkas | Penanggung jawab | Keadaan |
 |---|---|---|---|
 | Enkripsi dan dekripsi | `web/js/kripto.js`, `web/js/pekerja.js` | Azmi | Selesai dan lulus uji |
-| Halaman Kunci | `web/kunci.html`, `web/js/kunci.js` | Azmi | Selesai, menunggu server |
-| Server, basis data, data sintetis | `server/`, `skrip/` | Marsell | Belum dibuat |
+| Halaman Kunci | `web/kunci.html`, `web/js/kunci.js` | Azmi | Selesai dan tersambung ke server |
+| Server, basis data, data sintetis | `server/`, `skrip/` | Marsell | Selesai dan lulus uji |
 | Halaman Awal, Pelapor, UIA, Isi Server | `web/` | Zacky | Belum dibuat |
 
 ## Yang perlu dipasang
@@ -27,14 +27,46 @@ npm run uji
 
 Hasil yang benar: `pass 13` dan `fail 0`. Uji ini memerlukan sekitar 1 menit.
 
-## Membuka halaman Kunci sebelum server ada
+## Menjalankan demo
+
+Pemasangan, cukup satu kali (PowerShell di Windows):
 
 ```
-python -m http.server 8000 --directory web
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Buka `http://localhost:8000/kunci.html`. Jangan membuka berkas HTML dengan klik dua kali, karena enkripsi *browser* hanya berjalan di localhost atau HTTPS.
+1. Jalankan server dan biarkan jendelanya terbuka:
 
+   ```
+   .venv\Scripts\python -m uvicorn server.main:app --port 8000 --no-access-log
+   ```
+
+2. Buka `http://localhost:8000/kunci.html`, buat kunci, unduh kedua berkasnya, lalu kirim kunci publik ke server.
+3. Di jendela lain, kirim 75 laporan sintetis. Ini memerlukan 1 sampai 4 menit, jadi lakukan sebelum presentasi:
+
+   ```
+   node skrip/isi_data.mjs
+   ```
+
+Jangan membuka berkas HTML dengan klik dua kali, karena enkripsi *browser* hanya berjalan di localhost atau HTTPS.
+
+Untuk mengulang demo:
+
+```
+.venv\Scripts\python skrip/reset.py
+.venv\Scripts\python skrip/reset.py --semua
+```
+
+Perintah pertama menghapus laporan dan rekap. Perintah kedua ikut menghapus kunci publik, sehingga kunci perlu dikirim lagi.
+
+## Menguji server
+
+```
+.venv\Scripts\python -m pytest
+```
+
+Uji ini memakai basis data sementara, jadi data demo tidak berubah.
 ## Contoh pemakaian untuk halaman lain
 
 Halaman Pelapor:
