@@ -34,11 +34,28 @@ async function panggil(alamat, pilihan) {
 // Bagian enkripsi yang paling lama tidak bergantung pada isi laporan, jadi
 // dikerjakan lebih dulu di Web Worker selagi pelapor mengisi formulir.
 function siapkan(paillier_n) {
-  const mulai = performance.now();
-  const janji = diPekerja("siapkanAcak", dariHex(paillier_n), konfig.J)
-    .then((acak) => ({ acak, ms: performance.now() - mulai }));
+  const janji = (async () => {
+    await sampaiTerlihat();
+    const mulai = performance.now();
+    const acak = await diPekerja("siapkanAcak", dariHex(paillier_n), konfig.J);
+    return { acak, ms: performance.now() - mulai };
+  })();
   janji.catch(() => {});         // galatnya ditangani saat tombol Kirim ditekan
   persiapan = { paillier_n, janji };
+}
+
+// Chrome memperlambat tab yang tidak sedang dilihat. Jika penyiapan dimulai di
+// tab seperti itu, waktu tunggunya ikut terhitung sebagai waktu enkripsi.
+function sampaiTerlihat() {
+  return new Promise((selesai) => {
+    const periksa = () => {
+      if (document.hidden) return;
+      document.removeEventListener("visibilitychange", periksa);
+      selesai();
+    };
+    document.addEventListener("visibilitychange", periksa);
+    periksa();
+  });
 }
 
 function isiPilihan() {
