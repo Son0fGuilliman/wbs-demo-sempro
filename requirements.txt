@@ -1,0 +1,5 @@
+fastapi
+uvicorn
+gmpy2
+pytest
+httpx
