@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UIA | Demo WBS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<header class="kepala">
+  <a class="nama" href="index.html">Demo WBS</a>
+  <nav aria-label="Halaman demo">
+    <a href="kunci.html">Kunci</a>
+    <a href="pelapor.html">Pelapor</a>
+    <a href="uia.html" aria-current="page">UIA</a>
+    <a href="isi-server.html">Isi Server</a>
+  </nav>
+</header>
+<main class="isi">
+  <h1>Petugas UIA</h1>
+  <p>Berkas kunci dan passphrase hanya dipakai di browser ini dan tidak dikirim ke server. Keduanya dilupakan saat halaman ditutup.</p>
+
+  <section aria-labelledby="judul-agregasi">
+    <h2 id="judul-agregasi">Agregasi</h2>
+    <p>Server menjumlahkan laporan baru dalam keadaan terenkripsi. Langkah ini tidak memerlukan kunci.</p>
+    <button id="tombol-agregasi" type="button">Jalankan agregasi</button>
+    <p id="pesan-agregasi" class="pesan" role="status"></p>
+  </section>
+
+  <section aria-labelledby="judul-rekap">
+    <h2 id="judul-rekap">Rekap</h2>
+    <form id="form-rekap" class="sempit" autocomplete="off">
+      <div class="dua">
+        <div class="isian">
+          <label for="berkas-rekap">Berkas kunci rekap (rekap.kunci.json)</label>
+          <input id="berkas-rekap" type="file" accept=".json,application/json" required>
+        </div>
+        <div class="isian">
+          <label for="sandi-rekap">Passphrase kunci rekap</label>
+          <input id="sandi-rekap" type="password" required autocomplete="off">
+        </div>
+      </div>
+      <button>Buka rekap</button>
+    </form>
+    <button id="tombol-perbarui" type="button" hidden>Perbarui rekap</button>
+    <p id="pesan-rekap" class="pesan" role="status"></p>
+
+    <div id="hasil-rekap" class="kertas rekap" hidden>
+      <p id="total" class="total"></p>
+      <div class="dua">
+        <table>
+          <caption>Per kategori</caption>
+          <thead><tr><th scope="col">Kategori</th><th scope="col" class="angka">Laporan</th></tr></thead>
+          <tbody id="rekap-kategori"></tbody>
+        </table>
+        <div>
+          <table>
+            <caption>Per unit</caption>
+            <thead><tr><th scope="col">Unit</th><th scope="col" class="angka">Laporan</th></tr></thead>
+            <tbody id="rekap-unit"></tbody>
+          </table>
+          <details>
+            <summary id="ringkasan-kecil"></summary>
+            <ul id="unit-kecil" class="unit-kecil"></ul>
+          </details>
+        </div>
+      </div>
+      <p id="catatan-kecil" class="catatan"></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="judul-laporan">
+    <h2 id="judul-laporan">Laporan</h2>
+    <form id="form-laporan" class="sempit" autocomplete="off">
+      <div class="dua">
+        <div class="isian">
+          <label for="berkas-laporan">Berkas kunci laporan (laporan.kunci.json)</label>
+          <input id="berkas-laporan" type="file" accept=".json,application/json" required>
+        </div>
+        <div class="isian">
+          <label for="sandi-laporan">Passphrase kunci laporan</label>
+          <input id="sandi-laporan" type="password" required autocomplete="off">
+        </div>
+      </div>
+      <button>Buka kunci laporan</button>
+    </form>
+    <p id="pesan-laporan" class="pesan" role="status"></p>
+
+    <div class="kertas">
+      <div class="tombol">
+        <h3 id="judul-daftar">Daftar laporan</h3>
+        <button id="tombol-muat" type="button" class="kedua">Muat ulang daftar</button>
+      </div>
+      <p id="pesan-daftar" class="pesan" role="status"></p>
+      <div class="gulung pendek">
+        <table aria-labelledby="judul-daftar">
+          <thead><tr>
+            <th scope="col">ID laporan</th><th scope="col">Tanggal diterima</th>
+            <th scope="col">Status</th><th scope="col">Isi</th>
+          </tr></thead>
+          <tbody id="daftar"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/uia.js"></script>
+</body>
+</html>
