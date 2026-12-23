@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo WBS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<main class="isi">
+  <h1>Server menghitung laporan tanpa bisa membacanya</h1>
+  <p>Laporan dienkripsi di browser pelapor. Server menjumlahkannya dalam keadaan terenkripsi, dan hanya petugas yang memegang kunci yang dapat membuka hasilnya.</p>
+
+  <div class="banding">
+    <div class="segel"><div class="muka">
+      <h2>Yang dilihat server</h2>
+      <p class="besar">5.376<br>5.703<br>7.561</p>
+      <p>Dikalikan menjadi 18.717.</p>
+    </div></div>
+    <div class="kertas">
+      <h2>Yang dilihat petugas</h2>
+      <p class="besar">Kategori A: 2<br>Kategori B: 1</p>
+      <p>Diperoleh dengan membuka 18.717 memakai kunci privat.</p>
+    </div>
+  </div>
+  <p class="catatan">Contoh hitungan tiga laporan dengan kunci sangat kecil. Demo memakai kunci 3072 bit.</p>
+
+  <section aria-labelledby="judul-halaman">
+    <h2 id="judul-halaman">Halaman demo</h2>
+    <ul class="tujuan">
+      <li><a href="kunci.html"><strong>Kunci</strong> <span>Petugas membuat kunci dan menyimpan berkasnya.</span></a></li>
+      <li><a href="pelapor.html"><strong>Pelapor</strong> <span>Pelapor menulis dan mengirim laporan.</span></a></li>
+      <li><a href="uia.html"><strong>UIA</strong> <span>Petugas UIA menjalankan agregasi, membuka rekap, dan membaca laporan.</span></a></li>
+      <li><a href="isi-server.html"><strong>Isi Server</strong> <span>Semua data yang dapat dilihat administrator server.</span></a></li>
+    </ul>
+  </section>
+  <p class="catatan" style="margin-top: 2rem">Demo alur inti dengan data sintetis. Jangan memasukkan laporan asli.</p>
+</main>
+</body>
+</html>

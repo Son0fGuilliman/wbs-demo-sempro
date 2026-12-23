@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Isi Server | Demo WBS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<header class="kepala">
+  <a class="nama" href="index.html">Demo WBS</a>
+  <nav aria-label="Halaman demo">
+    <a href="kunci.html">Kunci</a>
+    <a href="pelapor.html">Pelapor</a>
+    <a href="uia.html">UIA</a>
+    <a href="isi-server.html" aria-current="page">Isi Server</a>
+  </nav>
+</header>
+<main class="isi">
+  <h1>Inilah yang dilihat administrator server</h1>
+  <p>Server tahu jumlah laporan, tanggal penerimaan, status, dan ukuran data. Kategori, unit, dan uraian hanya ada dalam bentuk terenkripsi.</p>
+  <button id="tombol-muat" type="button">Muat ulang data</button>
+  <p id="pesan" class="pesan" role="status"></p>
+
+  <section class="segel" aria-labelledby="judul-hasil"><div class="muka mentah">
+    <h2 id="judul-hasil">Tabel hasil_agregasi</h2>
+    <div class="gulung" tabindex="0" role="region" aria-labelledby="judul-hasil"><table id="hasil_agregasi"></table></div>
+  </div></section>
+
+  <section class="segel" aria-labelledby="judul-laporan"><div class="muka mentah">
+    <h2 id="judul-laporan">Tabel laporan</h2>
+    <div class="gulung" tabindex="0" role="region" aria-labelledby="judul-laporan"><table id="laporan"></table></div>
+  </div></section>
+
+  <p class="catatan" style="margin-top: 1rem">ct_counter, ct_uraian, dan ct_agregasi hanya ditampilkan 64 karakter pertama. Baris terbaru ada di atas.</p>
+</main>
+<script type="module" src="js/isi-server.js"></script>
+</body>
+</html>

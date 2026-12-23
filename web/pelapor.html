@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pelapor | Demo WBS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/gaya.css">
+</head>
+<body>
+<header class="kepala">
+  <a class="nama" href="index.html">Demo WBS</a>
+  <nav aria-label="Halaman demo">
+    <a href="kunci.html">Kunci</a>
+    <a href="pelapor.html" aria-current="page">Pelapor</a>
+    <a href="uia.html">UIA</a>
+    <a href="isi-server.html">Isi Server</a>
+  </nav>
+</header>
+<main class="isi sempit">
+  <h1>Kirim laporan</h1>
+  <p>Laporan dienkripsi di browser ini sebelum dikirim. Formulir ini tidak meminta nama atau identitas Anda.</p>
+
+  <form id="form-laporan" autocomplete="off">
+    <fieldset>
+      <legend>Kategori</legend>
+      <div id="kategori" class="pilihan"></div>
+    </fieldset>
+    <div class="isian">
+      <label for="unit">Unit yang dilaporkan</label>
+      <select id="unit" required><option value="">Pilih unit</option></select>
+    </div>
+    <div class="isian">
+      <label for="uraian">Uraian kejadian</label>
+      <textarea id="uraian" required aria-describedby="petunjuk-uraian"></textarea>
+      <p id="petunjuk-uraian" class="catatan">Tulis contoh saja. Demo ini hanya untuk data sintetis.</p>
+    </div>
+    <button id="tombol-kirim" disabled>Kirim laporan</button>
+    <p id="pesan" class="pesan" role="status">Menghubungi server…</p>
+  </form>
+
+  <section id="terkirim" aria-labelledby="judul-terkirim" hidden>
+    <h2 id="judul-terkirim" tabindex="-1">Laporan terkirim</h2>
+    <p id="waktu"></p>
+    <div class="segel"><div class="muka">
+      <h3>Yang keluar dari browser ini</h3>
+      <dl id="kiriman" class="rincian"></dl>
+    </div></div>
+  </section>
+</main>
+<script type="module" src="js/pelapor.js"></script>
+</body>
+</html>
