@@ -3,38 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Isi Server | Demo WBS</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/gaya.css">
+  <title>Isi Server · WBS SemPro</title>
+  <link rel="icon" href="img/logo-sai-telu.png">
+  <script>
+    (function () {
+      if (localStorage.getItem("wbs-tema-v4") === "terang") {
+        document.documentElement.setAttribute("data-tema", "terang");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/gaya.css?v=5">
 </head>
 <body>
-<header class="kepala">
-  <a class="nama" href="index.html">Demo WBS</a>
-  <nav aria-label="Halaman demo">
-    <a href="kunci.html">Kunci</a>
-    <a href="pelapor.html">Pelapor</a>
-    <a href="uia.html">UIA</a>
-    <a href="isi-server.html" aria-current="page">Isi Server</a>
+  <a class="lompat" href="#konten-utama">Langsung ke isi utama</a>
+
+  <nav class="navigasi" aria-label="Navigasi utama">
+    <div class="navigasi-dalam">
+      <a class="merek" href="index.html">
+        <img class="logo-sai" src="img/logo-sai-telu.png" alt="Logo SAI Tel-U">
+        <span><strong>SAI</strong><span class="merek-tipis">tel-u · WBS</span></span>
+      </a>
+
+      <ul>
+        <li><a class="tautan-nav" href="index.html">Awal</a></li>
+        <li><a class="tautan-nav" href="kunci.html">Kunci</a></li>
+        <li><a class="tautan-nav" href="pelapor.html">Pelapor</a></li>
+        <li><a class="tautan-nav" href="uia.html">UIA</a></li>
+        <li><a class="tautan-nav" href="isi-server.html" aria-current="page">Isi Server</a></li>
+      </ul>
+
+      <div class="nav-aksi">
+        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode terang atau gelap" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="teks-tema">Terang</span>
+        </button>
+      </div>
+    </div>
   </nav>
-</header>
-<main class="isi">
-  <h1>Inilah yang dilihat administrator server</h1>
-  <p>Server tahu jumlah laporan, tanggal penerimaan, status, dan ukuran data. Kategori, unit, dan uraian hanya ada dalam bentuk terenkripsi.</p>
-  <button id="tombol-muat" type="button">Muat ulang data</button>
-  <p id="pesan" class="pesan" role="status"></p>
 
-  <section class="segel" aria-labelledby="judul-hasil"><div class="muka mentah">
-    <h2 id="judul-hasil">Tabel hasil_agregasi</h2>
-    <div class="gulung" tabindex="0" role="region" aria-labelledby="judul-hasil"><table id="hasil_agregasi"></table></div>
-  </div></section>
+  <main id="konten-utama" class="wadah">
+    <header style="margin-bottom: 1.5rem;">
+      <div class="eyebrow">
+        <span class="garis-gradien" aria-hidden="true"></span>
+        <span>Bukti Zero-Plaintext · Inspeksi SQLite Server</span>
+      </div>
+      <h1>Isi Basis Data Server</h1>
+    </header>
 
-  <section class="segel" aria-labelledby="judul-laporan"><div class="muka mentah">
-    <h2 id="judul-laporan">Tabel laporan</h2>
-    <div class="gulung" tabindex="0" role="region" aria-labelledby="judul-laporan"><table id="laporan"></table></div>
-  </div></section>
+    <section class="spanduk-server" aria-label="Keterangan sudut pandang server">
+      <div class="deret-pil" style="margin-bottom: 0.65rem;">
+        <span class="pil pil-kuning"><span class="titik-hidup kuning"></span> Sudut Pandang Administrator</span>
+        <span class="pil pil-ungu">Hanya Ciphertext</span>
+        <span class="pil">Tanpa Kunci Privat</span>
+      </div>
+      <strong>Inilah yang dilihat administrator server</strong>
+      <p>
+        Server hanya menyimpan deretan ciphertext terenkripsi, tanggal penerimaan tanpa jam,
+        dan status. Tidak ada kolom kategori, unit, uraian polos, identitas pelapor, alamat IP,
+        maupun kunci privat di dalam basis data ini.
+      </p>
+    </section>
 
-  <p class="catatan" style="margin-top: 1rem">ct_counter, ct_uraian, dan ct_agregasi hanya ditampilkan 64 karakter pertama. Baris terbaru ada di atas.</p>
-</main>
-<script type="module" src="js/isi-server.js"></script>
+    <section class="kartu">
+      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 0.75rem;">
+        <div>
+          <h2 style="margin: 0;">Ringkasan Tabel Server</h2>
+          <p class="keterangan" style="margin: 0.2rem 0 0;">
+            Sumber langsung: <code>GET /api/isi-server</code> · ciphertext dipotong 64 karakter pertama.
+          </p>
+        </div>
+        <button id="tombol-muat-ulang" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+            <path d="M21 3v5h-5"/>
+          </svg>
+          <span>Muat ulang data server</span>
+        </button>
+      </div>
+
+      <div id="status-server" class="kotak-pesan" role="status" aria-live="polite">
+        <span class="indikator-proses">Mengambil isi basis data dari server…</span>
+      </div>
+
+      <div class="ringkasan-angka">
+        <div class="kotak-angka">
+          <span class="label-angka">Total Baris Laporan</span>
+          <span id="jumlah-laporan" class="nilai-angka">0</span>
+        </div>
+        <div class="kotak-angka">
+          <span class="label-angka">Belum Diagregasi</span>
+          <span id="jumlah-belum-agregasi" class="nilai-angka">0</span>
+        </div>
+        <div class="kotak-angka">
+          <span class="label-angka">Baris Hasil Agregasi</span>
+          <span id="jumlah-hasil-agregasi" class="nilai-angka">0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kartu" aria-labelledby="judul-hasil-agregasi">
+      <h2 id="judul-hasil-agregasi">Tabel <code>hasil_agregasi</code></h2>
+      <p class="keterangan">
+        Hasil perkalian seluruh ciphertext counter pada periode aktif — tetap terenkripsi penuh.
+      </p>
+
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">id_agregasi</th>
+              <th scope="col">periode</th>
+              <th scope="col">tanggal_diperbarui</th>
+              <th scope="col" class="rata-kanan">jumlah_laporan</th>
+              <th scope="col">ct_agregasi (64 kar. pertama)</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-agregasi">
+            <tr>
+              <td colspan="5">Memuat data…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="kartu" aria-labelledby="judul-laporan">
+      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 0.55rem;">
+        <h2 id="judul-laporan" style="margin: 0;">Tabel <code>laporan</code></h2>
+        <div class="baris-centang" style="margin: 0;">
+          <input id="terbaru-dulu" type="checkbox" checked>
+          <label for="terbaru-dulu">Tampilkan laporan terbaru di atas</label>
+        </div>
+      </div>
+      <p class="keterangan">
+        Seluruh counter Paillier dan uraian AES-GCM tersimpan sebagai ciphertext acak.
+      </p>
+
+      <div class="bungkus-tabel">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">id_laporan</th>
+              <th scope="col">tanggal_diterima</th>
+              <th scope="col">status</th>
+              <th scope="col">id_agregasi</th>
+              <th scope="col">ct_counter (64 kar.)</th>
+              <th scope="col">kunci_efemeral</th>
+              <th scope="col">iv_uraian</th>
+              <th scope="col">ct_uraian (64 kar.)</th>
+            </tr>
+          </thead>
+          <tbody id="tabel-laporan">
+            <tr>
+              <td colspan="8">Memuat data…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <span>Spesifikasi S1 &amp; S3 · Server tidak dapat membaca isi laporan dan tidak menyimpan identitas pelapor.</span>
+    <span>Mode Inspeksi Administrator</span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("tombol-tema");
+      var teks = document.getElementById("teks-tema");
+      function sinkron() {
+        var terang = document.documentElement.getAttribute("data-tema") === "terang";
+        btn.setAttribute("aria-pressed", terang ? "true" : "false");
+        teks.textContent = terang ? "Gelap" : "Terang";
+      }
+      btn.addEventListener("click", function () {
+        var terang = document.documentElement.getAttribute("data-tema") === "terang";
+        if (terang) {
+          document.documentElement.removeAttribute("data-tema");
+          localStorage.setItem("wbs-tema-v4", "gelap");
+        } else {
+          document.documentElement.setAttribute("data-tema", "terang");
+          localStorage.setItem("wbs-tema-v4", "terang");
+        }
+        sinkron();
+      });
+      sinkron();
+    })();
+  </script>
+  <script type="module" src="js/isi-server.js?v=4"></script>
 </body>
 </html>

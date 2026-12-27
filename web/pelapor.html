@@ -3,51 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pelapor | Demo WBS</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/gaya.css">
+  <title>Pelapor · WBS SemPro</title>
+  <link rel="icon" href="img/logo-sai-telu.png">
+  <script>
+    (function () {
+      if (localStorage.getItem("wbs-tema-v4") === "terang") {
+        document.documentElement.setAttribute("data-tema", "terang");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/gaya.css?v=5">
 </head>
 <body>
-<header class="kepala">
-  <a class="nama" href="index.html">Demo WBS</a>
-  <nav aria-label="Halaman demo">
-    <a href="kunci.html">Kunci</a>
-    <a href="pelapor.html" aria-current="page">Pelapor</a>
-    <a href="uia.html">UIA</a>
-    <a href="isi-server.html">Isi Server</a>
+  <a class="lompat" href="#konten-utama">Langsung ke isi utama</a>
+
+  <nav class="navigasi" aria-label="Navigasi utama">
+    <div class="navigasi-dalam">
+      <a class="merek" href="index.html">
+        <img class="logo-sai" src="img/logo-sai-telu.png" alt="Logo SAI Tel-U">
+        <span><strong>SAI</strong><span class="merek-tipis">tel-u · WBS</span></span>
+      </a>
+
+      <ul>
+        <li><a class="tautan-nav" href="index.html">Awal</a></li>
+        <li><a class="tautan-nav" href="kunci.html">Kunci</a></li>
+        <li><a class="tautan-nav" href="pelapor.html" aria-current="page">Pelapor</a></li>
+        <li><a class="tautan-nav" href="uia.html">UIA</a></li>
+        <li><a class="tautan-nav" href="isi-server.html">Isi Server</a></li>
+      </ul>
+
+      <div class="nav-aksi">
+        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode terang atau gelap" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="teks-tema">Terang</span>
+        </button>
+      </div>
+    </div>
   </nav>
-</header>
-<main class="isi sempit">
-  <h1>Kirim laporan</h1>
-  <p>Laporan dienkripsi di browser ini sebelum dikirim. Formulir ini tidak meminta nama atau identitas Anda.</p>
 
-  <form id="form-laporan" autocomplete="off">
-    <fieldset>
-      <legend>Kategori</legend>
-      <div id="kategori" class="pilihan"></div>
-    </fieldset>
-    <div class="isian">
-      <label for="unit">Unit yang dilaporkan</label>
-      <select id="unit" required><option value="">Pilih unit</option></select>
-    </div>
-    <div class="isian">
-      <label for="uraian">Uraian kejadian</label>
-      <textarea id="uraian" required aria-describedby="petunjuk-uraian"></textarea>
-      <p id="petunjuk-uraian" class="catatan">Tulis contoh saja. Demo ini hanya untuk data sintetis.</p>
-    </div>
-    <button id="tombol-kirim" disabled>Kirim laporan</button>
-    <p id="pesan" class="pesan" role="status">Menghubungi server…</p>
-  </form>
+  <main id="konten-utama" class="wadah">
+    <header style="margin-bottom: 1.5rem;">
+      <div class="eyebrow">
+        <span class="garis-gradien" aria-hidden="true"></span>
+        <span>Formulir Anonim · Tanpa Nama &amp; Tanpa Log IP</span>
+      </div>
+      <h1>Kirim Laporan Aman</h1>
+      <p class="subjudul" style="margin-bottom: 1rem;">
+        Laporan Anda dienkripsi langsung di browser ini memakai Paillier 3072-bit dan AES-GCM
+        sebelum dikirim. Server tidak dapat membaca kategori, unit, maupun uraian Anda.
+      </p>
 
-  <section id="terkirim" aria-labelledby="judul-terkirim" hidden>
-    <h2 id="judul-terkirim" tabindex="-1">Laporan terkirim</h2>
-    <p id="waktu"></p>
-    <div class="segel"><div class="muka">
-      <h3>Yang keluar dari browser ini</h3>
-      <dl id="kiriman" class="rincian"></dl>
-    </div></div>
-  </section>
-</main>
-<script type="module" src="js/pelapor.js"></script>
+      <div class="stepper" aria-label="Tahapan enkripsi dan pengiriman">
+        <div id="step-1" class="step-item aktif">
+          <span class="step-no">1</span>
+          <span>Siapkan Acak Paillier</span>
+        </div>
+        <div id="step-2" class="step-item">
+          <span class="step-no">2</span>
+          <span>Enkripsi di Browser</span>
+        </div>
+        <div id="step-3" class="step-item">
+          <span class="step-no">3</span>
+          <span>Terkirim ke Server</span>
+        </div>
+      </div>
+
+      <div id="status-halaman" class="kotak-pesan" role="status" aria-live="polite">
+        <span class="indikator-proses">Memeriksa server dan memuat daftar kategori serta unit…</span>
+      </div>
+    </header>
+
+    <div class="grid-pelapor">
+      <section class="kartu" aria-labelledby="judul-formulir">
+        <h2 id="judul-formulir">Formulir Laporan (Data Sintetis)</h2>
+
+        <form id="form-laporan" novalidate>
+          <div class="bidang">
+            <label for="kategori">1. Kategori pelanggaran</label>
+            <div id="pil-kategori" class="pil-kategori-grup" aria-label="Pilih cepat kategori"></div>
+            <select id="kategori" name="kategori" required disabled>
+              <option value="">Memuat kategori…</option>
+            </select>
+          </div>
+
+          <div class="bidang">
+            <label for="cari-unit">2. Cari unit cepat (dari 200 unit)</label>
+            <input
+              id="cari-unit"
+              type="search"
+              placeholder="Ketik mis. 007 atau Unit 007…"
+              autocomplete="off"
+              disabled
+            >
+          </div>
+
+          <div class="bidang">
+            <label for="unit">Unit terkait</label>
+            <select id="unit" name="unit" required disabled>
+              <option value="">Memuat unit…</option>
+            </select>
+            <p id="info-unit" class="bantuan-input">Pilih satu unit dari daftar.</p>
+          </div>
+
+          <div class="bidang">
+            <label for="uraian">3. Uraian laporan</label>
+            <textarea
+              id="uraian"
+              name="uraian"
+              required
+              disabled
+              placeholder="Tuliskan uraian laporan sintetis di sini. Jangan menuliskan nama asli atau data pribadi."
+            ></textarea>
+            <div class="bantuan-input">
+              <span>Dienkripsi lokal dengan ECDH P-256 + HKDF + AES-GCM.</span>
+              <span id="hitung-karakter">0 karakter</span>
+            </div>
+          </div>
+
+          <div class="deret-tombol">
+            <button id="tombol-kirim" type="submit" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="11" x="3" y="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Enkripsi &amp; Kirim Laporan</span>
+            </button>
+            <button id="tombol-muat-ulang" type="button" class="tombol-kaca" hidden>
+              Coba sambungkan ulang
+            </button>
+          </div>
+        </form>
+
+        <div id="pesan-kirim" class="kotak-pesan" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside aria-label="Status mesin enkripsi dan kecepatan">
+        <section class="kartu kartu-sorot">
+          <div class="deret-pil" style="margin-bottom: 0.7rem;">
+            <span id="lencana-mesin" class="pil pil-kuning">
+              <span id="titik-mesin" class="titik-hidup kuning"></span>
+              <span id="teks-mesin">Menyiapkan mesin…</span>
+            </span>
+          </div>
+
+          <h2>Enkripsi di Perangkat Anda</h2>
+          <p class="keterangan">
+            Browser menyusun <strong>6 ciphertext Paillier</strong> (packing 1.000 counter)
+            dan membungkus uraian dengan <strong>AES-GCM 256-bit</strong>.
+          </p>
+
+          <div class="deret-chip-kaca" style="margin-top: 0.9rem;">
+            <span class="chip-kaca">Terkirim: <code>ct_counter[6]</code></span>
+            <span class="chip-kaca">Terkirim: <code>ct_uraian</code></span>
+            <span class="chip-kaca">Rahasia: Kategori &amp; Unit polos</span>
+            <span class="chip-kaca">Rahasia: Identitas &amp; Alamat IP</span>
+          </div>
+        </section>
+
+        <section id="ringkasan-enkripsi" class="kartu kartu-sorot" aria-label="Hasil pengiriman terakhir" hidden>
+          <div class="deret-pil" style="margin-bottom: 0.55rem;">
+            <span class="pil pil-hijau"><span class="titik-hidup"></span> Terkirim Aman</span>
+          </div>
+          <h2>Bukti Pengiriman</h2>
+
+          <div class="kotak-angka" style="margin-bottom: 0.85rem;">
+            <span class="label-angka">ID Laporan</span>
+            <span class="nilai-angka" style="font-size: 0.92rem;"><code id="hasil-id">-</code></span>
+          </div>
+
+          <div class="kotak-angka">
+            <span class="label-angka">Waktu Enkripsi Total (Target S10 ≤ 3 detik)</span>
+            <span id="hasil-waktu-total" class="nilai-angka" style="font-size: 1.32rem;">-</span>
+            <div class="meteran-waktu" aria-hidden="true">
+              <div id="meteran-s10" class="isi-meteran"></div>
+            </div>
+            <p id="hasil-waktu-rinci" class="bantuan-input" style="margin-bottom: 0;">-</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <span>Target waktu enkripsi (S10): paling lama 3 detik di laptop dan 5 detik di ponsel.</span>
+    <span>Hanya memakai Web Cryptography API &amp; BigInt</span>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("tombol-tema");
+      var teks = document.getElementById("teks-tema");
+      function sinkron() {
+        var terang = document.documentElement.getAttribute("data-tema") === "terang";
+        btn.setAttribute("aria-pressed", terang ? "true" : "false");
+        teks.textContent = terang ? "Gelap" : "Terang";
+      }
+      btn.addEventListener("click", function () {
+        var terang = document.documentElement.getAttribute("data-tema") === "terang";
+        if (terang) {
+          document.documentElement.removeAttribute("data-tema");
+          localStorage.setItem("wbs-tema-v4", "gelap");
+        } else {
+          document.documentElement.setAttribute("data-tema", "terang");
+          localStorage.setItem("wbs-tema-v4", "terang");
+        }
+        sinkron();
+      });
+      sinkron();
+    })();
+  </script>
+  <script type="module" src="js/pelapor.js?v=4"></script>
 </body>
 </html>
