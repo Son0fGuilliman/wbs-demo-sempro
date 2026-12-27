@@ -1,0 +1,188 @@
+/* gaya.css: tampilan bersama semua halaman demo.
+ *
+ * Gagasannya amplop surat rahasia. Bagian dalam amplop seperti itu bermotif
+ * arsir biru supaya isinya tidak terbaca dari luar. Di sini, data yang masih
+ * terenkripsi selalu berbingkai arsir (.segel), sedangkan data yang sudah
+ * dibuka petugas tampil di kertas putih (.kertas).
+ *
+ * Semua font adalah bawaan sistem, karena demo harus berjalan tanpa internet.
+ */
+
+:root {
+  --tinta: #16233f;
+  --tinta-muda: #47557a;
+  --amplop: #2f4f9e;
+  --amplop-tua: #1f3877;
+  --arsir: #dce4f4;
+  --latar: #eef2f9;
+  --kertas: #ffffff;
+  --garis: #a9b7d4;
+  --merah: #a8201a;
+  --hijau: #1b6340;
+  --judul: "Bahnschrift", "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+  --badan: "Segoe UI", system-ui, sans-serif;
+  --data: "Cascadia Mono", "Consolas", monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { font-size: 112.5%; }              /* 18px, supaya terbaca di proyektor */
+
+body {
+  margin: 0;
+  background: var(--latar);
+  color: var(--tinta);
+  font-family: var(--badan);
+  line-height: 1.55;
+}
+
+h1, h2, h3 { font-family: var(--judul); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); margin: 0 0 .75rem; }
+h2 { font-size: 1.6rem; margin: 0 0 .5rem; }
+h3 { font-size: 1.2rem; margin: 0 0 .5rem; }
+p { max-width: 65ch; margin: 0 0 1rem; }
+a { color: var(--amplop); }
+
+:focus-visible { outline: 3px solid var(--amplop); outline-offset: 3px; }
+
+/* --- Kepala halaman dan tautan antarhalaman --- */
+
+.kepala {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .25rem 2rem; padding: .6rem clamp(1rem, 4vw, 3rem);
+  background: var(--kertas); border-bottom: 1px solid var(--garis);
+}
+.kepala .nama { font-family: var(--judul); font-weight: 700; color: var(--tinta); text-decoration: none; }
+.kepala nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.kepala nav a { padding: .35rem 0; color: var(--tinta); text-decoration: none; border-bottom: 3px solid transparent; }
+.kepala nav a:hover { border-color: var(--garis); }
+.kepala nav a[aria-current] { border-color: var(--amplop); font-weight: 600; }
+
+.isi { max-width: 74rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 4vw, 3rem) 5rem; }
+.isi > section { margin-top: 3rem; }
+
+/* --- Tersegel dan terbuka --- */
+
+.segel {
+  padding: 16px;
+  background-color: var(--arsir);
+  background-image:
+    repeating-linear-gradient(45deg, var(--amplop) 0 1.5px, transparent 1.5px 7px),
+    repeating-linear-gradient(-45deg, var(--amplop) 0 1.5px, transparent 1.5px 7px);
+}
+.segel > .muka { background: var(--latar); padding: 1.25rem; }
+.kertas { background: var(--kertas); border: 1px solid var(--garis); padding: 1.5rem; }
+
+.sandi { font-family: var(--data); font-size: .85rem; overflow-wrap: anywhere; }
+
+/* --- Isian --- */
+
+label, legend { font-weight: 600; }
+.isian { margin: 0 0 1.5rem; }
+.isian > label { display: block; margin-bottom: .35rem; }
+fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
+legend { padding: 0; margin-bottom: .35rem; }
+
+input:not([type=checkbox], [type=radio]), select, textarea {
+  width: 100%; padding: .6rem .7rem;
+  font: inherit; color: inherit;
+  background: var(--kertas); border: 1px solid var(--tinta-muda); border-radius: 3px;
+}
+textarea { min-height: 9rem; resize: vertical; }
+input[type=file] { padding: .4rem; }
+input[type=checkbox], input[type=radio] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--amplop); }
+
+.pilihan { display: flex; flex-wrap: wrap; gap: .4rem; }
+.pilihan label {
+  display: flex; align-items: center; gap: .45rem; padding: .55rem .6rem; font-weight: 400;
+  background: var(--kertas); border: 1px solid var(--tinta-muda); border-radius: 3px; cursor: pointer;
+}
+.pilihan label:has(:checked) { border-color: var(--amplop); box-shadow: inset 0 0 0 1px var(--amplop); background: var(--arsir); }
+
+button {
+  padding: .6rem 1.15rem; font: inherit; font-weight: 600; cursor: pointer;
+  color: var(--kertas); background: var(--amplop); border: 1px solid var(--amplop); border-radius: 3px;
+}
+button:hover { background: var(--amplop-tua); }
+button.kedua { color: var(--amplop-tua); background: var(--kertas); }
+button.kedua:hover { background: var(--arsir); }
+button:disabled, button[aria-disabled=true] {
+  color: var(--tinta-muda); background: var(--arsir); border-color: var(--garis); cursor: not-allowed;
+}
+.tombol { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; }
+.tombol h3 { margin: 0; }
+
+/* --- Pesan --- */
+
+.pesan { min-height: 1.55em; margin: .75rem 0; font-weight: 600; }
+.pesan[data-jenis=salah] { color: var(--merah); }
+.pesan[data-jenis=benar] { color: var(--hijau); }
+.pesan[data-jenis=proses]::before {
+  content: ""; display: inline-block; width: .9em; height: .9em; margin-right: .5em; vertical-align: -.1em;
+  border: 3px solid var(--garis); border-top-color: var(--amplop); border-radius: 50%;
+  animation: putar .9s linear infinite;
+}
+@keyframes putar { to { transform: rotate(1turn); } }
+
+/* --- Tabel --- */
+
+.gulung { overflow: auto; }
+.gulung.pendek { max-height: 34rem; }
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; font-family: var(--judul); font-size: 1.2rem; font-weight: 700; padding-bottom: .5rem; }
+th, td { padding: .5rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--garis); }
+thead th { border-bottom: 2px solid var(--tinta); }
+.pendek thead th { position: sticky; top: 0; background: var(--kertas); }
+tbody th { font-weight: 400; }
+.angka { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* --- Halaman awal --- */
+
+.banding { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin: 2rem 0 .75rem; }
+.banding .segel { display: grid; }
+.banding .kertas { padding: calc(1.25rem + 15px); }
+.banding .besar { margin: 0 0 .75rem;font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.banding .segel .besar { font-family: var(--data); letter-spacing: -.02em; }
+.banding .kertas .besar { font-family: var(--judul); font-weight: 700; }
+.catatan { color: var(--tinta-muda); font-size: .9rem; }
+
+.tujuan { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
+.tujuan a {
+  display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: .25rem 1.5rem; align-items: baseline;
+  padding: 1rem .5rem; color: inherit; text-decoration: none; border-bottom: 1px solid var(--garis);
+}
+.tujuan a:hover { background: var(--kertas); }
+.tujuan strong { font-family: var(--judul); font-size: 1.5rem; color: var(--amplop); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 2px; }
+
+/* --- Halaman Pelapor --- */
+
+.sempit { max-width: 46rem; }
+.rincian { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.25rem; margin: 0; }
+.rincian dt { font-weight: 600; }
+.rincian dd { margin: 0; min-width: 0; }
+
+/* --- Halaman UIA --- */
+
+.dua { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem 3rem; align-items: start; }
+.rekap td.angka { font-family: var(--judul); font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.total { font-family: var(--judul); font-size: 1.6rem; font-weight: 700; }
+summary { cursor: pointer; padding: .6rem 0; font-weight: 600; }
+.unit-kecil { columns: 9.5rem; margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.unit-kecil li { display: flex; justify-content: space-between; padding: .1rem .25rem; break-inside: avoid; }
+.terbuka td { background: var(--latar); }
+.terbuka .uraian { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.1rem; }
+
+/* --- Halaman Isi Server --- */
+
+.mentah th, .mentah td { font-family: var(--data); font-size: .8rem; overflow-wrap: anywhere; }
+.mentah table { min-width: 58rem; table-layout: fixed; }
+.mentah th, .mentah td { padding-inline: .4rem; }
+
+@media (max-width: 36rem) {
+  .rincian, .tujuan a { grid-template-columns: 1fr; }
+  .rincian dd { margin-bottom: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pesan[data-jenis=proses]::before { animation: none; }
+}
