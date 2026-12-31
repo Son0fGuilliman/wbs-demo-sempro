@@ -2,10 +2,11 @@
  * gaya.css (v5) — Midnight Dark Minimalist · Telkom University Crimson Edition
  *
  * Mempertahankan struktur elegan referensi (Midnight Dark default + Light Mode toggle)
- * dengan seluruh unsur aksen berwarna Merah khas Telkom University (#b91c1c -> #dc2626 -> #f43f5e)
- * serta lencana logo SAI TEL-U.
+ * dengan seluruh unsur aksen berwarna Merah khas Telkom University (#b91c1c -> #dc2626 -> #f43f5e).
  * 100% luring, kontras tinggi untuk proyektor, dan aksesibel penuh dengan papan ketik.
  */
+
+[hidden] { display: none !important; }
 
 :root {
   /* === DEFAULT: MIDNIGHT DARK MODE (Aksen Merah Telkom) === */
@@ -154,7 +155,7 @@ textarea:focus-visible,
 }
 
 /* ==========================================================================
-   Navbar Minimalis + Logo SAI TEL-U
+   Navbar Minimalis
    ========================================================================== */
 .navigasi {
   position: sticky;
@@ -195,18 +196,6 @@ textarea:focus-visible,
 .merek .merek-tipis {
   font-weight: 300;
   color: var(--text-muted);
-}
-
-.logo-sai {
-  width: 2.45rem;
-  height: 2.45rem;
-  border-radius: 50%;
-  background: #fbfbf6;
-  padding: 2px;
-  border: 1.5px solid rgba(220, 38, 38, 0.55);
-  box-shadow: 0 0 16px rgba(220, 38, 38, 0.32);
-  object-fit: contain;
-  flex-shrink: 0;
 }
 
 .navigasi ul {

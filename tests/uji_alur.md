@@ -20,7 +20,7 @@ Tujuan: Memastikan seluruh alur demo SemPro berjalan tanpa kesalahan, mudah dipa
 
 1. Pastikan Python 3.12, Node.js 20+, dan Google Chrome terbaru terpasang.
 2. Jalankan uji otomatis modul kripto dan server terlebih dahulu:
-   - `npm run uji` → hasil `pass 13`, `fail 0`.
+   - `npm run uji` → hasil `pass 14`, `fail 0`.
    - `.venv\Scripts\python -m pytest` → seluruh tes server lulus.
 3. Jalankan server FastAPI tanpa log alamat IP:
    ```powershell

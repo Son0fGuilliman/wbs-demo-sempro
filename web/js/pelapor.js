@@ -322,6 +322,18 @@ el("form-laporan").addEventListener("submit", async (e) => {
   let acakSudahDipakai = false;
 
   try {
+    // Kunci diambil lagi, karena bisa saja sudah diganti sejak halaman dibuka.
+    const resPublik = await ambilJson("/api/kunci-publik");
+    if (!resPublik.ok) {
+      throw new Error("Kunci publik belum ada di server. Buat dan kirim kunci dulu di Halaman Kunci.");
+    }
+    if (resPublik.data.paillier_n !== publik.paillier_n) {
+      nPaillier = dariHex(resPublik.data.paillier_n);
+      publik = resPublik.data;
+      await siapkanBilanganAcak();
+    }
+    publik = resPublik.data;
+
     // 1. Enkripsi di browser (hanya memanggil fungsi dari kripto.js).
     const mulaiEnkripsi = performance.now();
     const m = susunCounter(a, u, konfig);

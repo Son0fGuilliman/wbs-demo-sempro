@@ -243,6 +243,17 @@ async function muatDanDekripsiRekap() {
     el("ringkasan-rekap").hidden = false;
     el("wadah-rekap").hidden = false;
 
+    // Setiap laporan menambah tepat satu counter, jadi kedua jumlah harus sama.
+    const jumlahIsi = X.flat().reduce((total, nilai) => total + nilai, 0);
+    if (jumlahIsi !== hasil.jumlah_laporan) {
+      aturPesan(
+        "pesan-agregasi",
+        "Isi rekap tidak sama dengan jumlah laporan. Ada laporan yang isinya tidak wajar, jadi angka ini jangan dipakai.",
+        "galat"
+      );
+      return false;
+    }
+
     aturPesan(
       "pesan-agregasi",
       `Rekap berhasil didekripsi secara lokal (${hasil.jumlah_laporan} laporan, ${unitTampil.length} unit mencapai minimal ${kMin} laporan).`,
