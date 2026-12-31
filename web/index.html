@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WBS SemPro · Whistleblowing System</title>
+  <title>WBS Demo SemPro · Halaman Awal</title>
   <link rel="icon" href="data:,">
   <script>
     (function () {
-      if (localStorage.getItem("wbs-tema-v4") === "terang") {
+      if (localStorage.getItem("wbs-tema-v6") === "terang") {
         document.documentElement.setAttribute("data-tema", "terang");
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/gaya.css?v=6">
+  <link rel="stylesheet" href="css/gaya.css?v=12">
 </head>
 <body>
   <a class="lompat" href="#konten-utama">Langsung ke isi utama</a>
@@ -32,199 +32,264 @@
       </ul>
 
       <div class="nav-aksi">
-        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode terang atau gelap" aria-pressed="false">
-          <svg id="ikon-matahari" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode gelap atau terang" aria-pressed="false" title="Ganti tema">
+          <svg class="ikon-matahari" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-          <span id="teks-tema">Terang</span>
+          <svg class="ikon-bulan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
         </button>
       </div>
     </div>
   </nav>
 
   <main id="konten-utama" class="wadah">
-    <section aria-label="Pengantar Whistleblowing System">
-      <div class="eyebrow">
-        <span class="garis-gradien" aria-hidden="true"></span>
-        <span>Prototipe Penelitian · Telkom University</span>
+    <!-- Definisi gradien kaca bersama untuk Cincin Kombinasi Brankas -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="dial-glass" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#f87171" stop-opacity="0.02"/>
+          <stop offset="68%" stop-color="#c81e2b" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#fecaca" stop-opacity="0.22"/>
+        </radialGradient>
+      </defs>
+    </svg>
+
+    <section class="bagian-awal" aria-label="Pengantar prototipe">
+      <svg class="dial-svg dial-hero" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+        <!-- Cincin luar: skala derajat & penanda kriptografi -->
+        <g class="dial-ring" data-dir="1" data-speed="0.06" data-base="8" transform="rotate(8 300 300)">
+          <circle cx="300" cy="300" r="276" class="ring-line"/>
+          <circle cx="300" cy="300" r="252" class="ring-dash"/>
+          <path class="ring-accent" d="M300 24v16 M576 300h-16 M300 576v-16 M24 300h16 M438 61l-8 14 M539 162l-14 8 M539 438l-14-8 M438 539l-8-14 M162 539l8-14 M61 438l14-8 M61 162l14 8 M162 61l8 14"/>
+          <path class="ring-line" d="M348 28l-2 10 M394 40l-4 10 M477 88l-7 8 M512 123l-8 7 M560 206l-10 4 M572 252l-10 2 M572 348l-10-2 M560 394l-10-4 M512 477l-8-7 M477 512l-7-8 M394 560l-4-10 M348 572l-2-10 M252 572l2-10 M206 560l4-10 M123 512l7-8 M88 477l8-7 M40 394l10-4 M28 348l10-2 M28 252l10 2 M40 206l10 4 M88 123l8 7 M123 88l7 8 M206 40l4 10 M252 28l2 10"/>
+          <text x="278" y="54" class="ring-text">0x00</text>
+          <text x="518" y="304" class="ring-text">3072</text>
+          <text x="278" y="554" class="ring-text">MOD N²</text>
+          <text x="48" y="304" class="ring-text">PAILLIER</text>
+        </g>
+
+        <!-- Cincin tengah: 6 takik kunci (melambangkan 6 ciphertext Paillier) -->
+        <g class="dial-ring" data-dir="-1" data-speed="0.11" data-base="-14" transform="rotate(-14 300 300)">
+          <circle cx="300" cy="300" r="212" class="ring-fill"/>
+          <circle cx="300" cy="300" r="186" class="ring-line"/>
+          <rect x="292" y="88" width="16" height="26" rx="2" class="ring-notch"/>
+          <rect x="292" y="88" width="16" height="26" rx="2" class="ring-notch" transform="rotate(60 300 300)"/>
+          <rect x="292" y="88" width="16" height="26" rx="2" class="ring-notch" transform="rotate(120 300 300)"/>
+          <rect x="292" y="88" width="16" height="26" rx="2" class="ring-notch" transform="rotate(180 300 300)"/>
+          <rect x="292" y="88" width="16" height="26" rx="2" class="ring-notch" transform="rotate(240 300 300)"/>
+          <rect x="292" y="88" width="16" height="26" rx="2" class="ring-notch" transform="rotate(300 300 300)"/>
+          <path class="ring-accent" d="M300 100 A200 200 0 0 1 473 200 M300 500 A200 200 0 0 1 127 400"/>
+        </g>
+
+        <!-- Rotor inti brankas -->
+        <g class="dial-ring" data-dir="1" data-speed="0.17" data-base="22" transform="rotate(22 300 300)">
+          <circle cx="300" cy="300" r="134" class="ring-fill"/>
+          <circle cx="300" cy="300" r="112" class="ring-dash"/>
+          <circle cx="300" cy="300" r="64" class="ring-accent"/>
+          <path class="ring-line" d="M300 166v70 M300 364v70 M166 300h70 M364 300h70"/>
+          <circle cx="300" cy="300" r="20" class="ring-fill"/>
+          <circle cx="300" cy="296" r="5" class="ring-accent lampu-hidup"/>
+          <path class="ring-accent lampu-hidup" d="M300 301v9"/>
+        </g>
+      </svg>
+
+      <span class="sec-eyebrow">Prototipe Penelitian · S1 Teknik Komputer · Telkom University</span>
+      <h1 class="word-hero">WBS · HE</h1>
+      <p class="fullname">Whistleblowing System Berbasis Homomorphic Encryption</p>
+      <div class="tagline">
+        <span>Paillier 3072-Bit Packing</span>
+        <span>ECDH P-256 &amp; AES-GCM</span>
+        <span class="sorot">Data Sintetis · 100% Luring</span>
       </div>
-
-      <h1>Whistleblowing System</h1>
-
-      <p class="subjudul">
-        Platform pelaporan dugaan pelanggaran berbasis <em>Homomorphic Encryption</em> (Paillier 3072-bit)
-        dan AES-GCM. Server dapat menyusun rekap laporan per kategori dan unit tanpa pernah bisa membaca
-        satu laporan pun — seluruh kunci privat tetap berada di perangkat petugas UIA.
-      </p>
-
       <div class="deret-tombol">
-        <a class="tombol" href="pelapor.html">Isi formulir laporan</a>
-        <a class="tombol tombol-kaca" href="uia.html">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="18" height="14" x="3" y="5" rx="2"/>
-            <path d="m3 7 9 6 9-6"/>
-          </svg>
-          <span>Dashboard UIA</span>
-        </a>
-        <a class="tombol tombol-kaca" href="isi-server.html">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="20" height="8" x="2" y="2" rx="2"/>
-            <rect width="20" height="8" x="2" y="14" rx="2"/>
-          </svg>
-          <span>Lihat Isi Server</span>
-        </a>
-      </div>
-
-      <div class="showcase-bawah">
-        <div class="kartu-tumpang">
-          <div class="ubin-visual">
-            <svg width="170" height="165" viewBox="0 0 170 165" fill="none" style="position:absolute; inset:0; width:100%; height:100%; opacity:0.55;" aria-hidden="true">
-              <defs>
-                <linearGradient id="cincin-merah" x1="65" y1="30" x2="145" y2="135" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#9f1239"/>
-                  <stop offset="55%" stop-color="#dc2626"/>
-                  <stop offset="100%" stop-color="#fb7185"/>
-                </linearGradient>
-              </defs>
-              <polygon points="18,62 52,56 68,84 48,118 14,104" stroke="rgba(255,255,255,0.55)" stroke-width="1.3" fill="none"/>
-              <path d="M18 62 L40 86 L68 84 M40 86 L48 118 M52 56 L40 86" stroke="rgba(255,255,255,0.35)" stroke-width="1.1"/>
-              <path d="M122 20 A34 34 0 0 1 122 88" stroke="#fb7185" stroke-width="14" stroke-linecap="round"/>
-              <path d="M118 138 A36 36 0 0 1 118 66" stroke="url(#cincin-merah)" stroke-width="14" stroke-linecap="round"/>
-            </svg>
-            <svg class="logo-ubin" viewBox="-8 -8 40 40" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect width="18" height="11" x="3" y="11" rx="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
-
-          <div>
-            <div class="judul-kartu-mini">
-              <span class="lencana-ikon-merah" aria-hidden="true">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="18" height="11" x="3" y="11" rx="2"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-              </span>
-              <span>Akses Cepat Modul Demo (Data Sintetis · Periode 202701)</span>
-            </div>
-
-            <div class="deret-chip-kaca">
-              <a class="chip-kaca" href="kunci.html">01 · Buat &amp; Kirim Kunci Publik</a>
-              <a class="chip-kaca" href="pelapor.html">02 · Kirim Laporan Anonim</a>
-              <a class="chip-kaca" href="uia.html">03 · Agregasi &amp; Buka Rekap UIA</a>
-              <a class="chip-kaca" href="isi-server.html">04 · Bukti Ciphertext Server</a>
-            </div>
-          </div>
-        </div>
-
-        <nav class="rail-ikon" aria-label="Pintasan cepat ruang demo">
-          <a class="item-rail" href="kunci.html">
-            <span>Kunci</span>
-            <span class="bulat-rail" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="7.5" cy="15.5" r="4.5"/>
-                <path d="m21 2-9.6 9.6M15.5 7.5 18 10"/>
-              </svg>
-            </span>
-          </a>
-          <a class="item-rail aktif" href="pelapor.html">
-            <span>Pelapor</span>
-            <span class="bulat-rail" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m22 2-7 20-4-9-9-4Z"/>
-                <path d="M22 2 11 13"/>
-              </svg>
-            </span>
-          </a>
-          <a class="item-rail" href="uia.html">
-            <span>UIA</span>
-            <span class="bulat-rail" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"/>
-                <rect width="4" height="7" x="7" y="10" rx="1"/>
-                <rect width="4" height="12" x="15" y="5" rx="1"/>
-              </svg>
-            </span>
-          </a>
-          <a class="item-rail" href="isi-server.html">
-            <span>Isi Server</span>
-            <span class="bulat-rail" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="8" x="2" y="2" rx="2"/>
-                <rect width="20" height="8" x="2" y="14" rx="2"/>
-              </svg>
-            </span>
-          </a>
-        </nav>
+        <a class="tombol" href="pelapor.html">Kirim Laporan</a>
+        <a class="tombol tombol-sekunder" href="uia.html">Halaman UIA</a>
+        <a class="tombol tombol-sekunder" href="isi-server.html">Lihat Isi Server</a>
       </div>
     </section>
 
-    <section class="grid-ruang" aria-label="Ringkasan jaminan keamanan demo">
-      <a class="kartu-ruang" href="kunci.html">
-        <div>
-          <span class="pil pil-ungu" style="margin-bottom: 0.7rem;">S2 · Kunci Lokal</span>
-          <h2>Kunci Privat di Browser</h2>
-          <p>Pasangan kunci Paillier 3072-bit &amp; ECDH P-256 dibuat di browser petugas, dilindungi passphrase, dan tidak pernah ke server.</p>
-        </div>
-        <span class="tautan-buka">Buka Halaman Kunci →</span>
-      </a>
+    <section class="bagian" id="ruang" aria-labelledby="judul-ruang">
+      <span class="sec-eyebrow">Alur Inti Demo SemPro</span>
+      <h2 id="judul-ruang">Empat Halaman Sistem</h2>
+      <p class="subjudul">
+        Demo ini membuktikan satu hal: server dapat menyusun rekap jumlah laporan per kategori
+        dan unit tanpa pernah bisa membaca satu laporan pun.
+      </p>
 
-      <a class="kartu-ruang" href="pelapor.html">
-        <div>
-          <span class="pil pil-hijau" style="margin-bottom: 0.7rem;">S3 &amp; S10 · Anonim Cepat</span>
-          <h2>Tanpa Identitas &amp; IP</h2>
-          <p>Formulir bebas kolom identitas dan log IP. Target waktu enkripsi paling lama 3 detik di laptop dan tetap berjalan tanpa internet.</p>
-        </div>
-        <span class="tautan-buka">Buka Halaman Pelapor →</span>
-      </a>
+      <ul class="field-list">
+        <li>
+          <a class="field-link" href="kunci.html">
+            <span class="field-no">01</span>
+            <h3>Halaman Kunci</h3>
+            <p>
+              Petugas UIA membangkitkan pasangan kunci Paillier 3072-bit dan ECDH P-256 langsung di browser,
+              mengunduh dua berkas terenkripsi passphrase, lalu mengirim kunci publik saja ke server.
+            </p>
+            <svg class="glyph" viewBox="0 0 96 96" aria-hidden="true">
+              <circle cx="32" cy="58" r="16"/>
+              <circle cx="32" cy="58" r="5"/>
+              <path d="M44 46 76 14M66 24l10 10M56 34l8 8"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="kartu-ruang" href="uia.html">
-        <div>
-          <span class="pil pil-kuning" style="margin-bottom: 0.7rem;">S7 &amp; S8 · Privasi &lt; 3</span>
-          <h2>Rekap Terverifikasi</h2>
-          <p>Hasil dekripsi cocok dengan hitungan biasa. Angka di bawah 3 (termasuk 0) otomatis ditulis “&lt; 3” untuk melindungi pelapor.</p>
-        </div>
-        <span class="tautan-buka">Buka Halaman UIA →</span>
-      </a>
+        <li>
+          <a class="field-link" href="pelapor.html">
+            <span class="field-no">02</span>
+            <h3>Halaman Pelapor</h3>
+            <p>
+              Formulir tanpa identitas dan tanpa log alamat IP. Browser mengubah pilihan kategori dan unit
+              menjadi 6 ciphertext Paillier serta mengenkripsi uraian dengan AES-GCM sebelum dikirim.
+            </p>
+            <svg class="glyph" viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="20" y="42" width="56" height="40" rx="4"/>
+              <path d="M32 42V30a16 16 0 0 1 32 0v12"/>
+              <circle cx="48" cy="60" r="4"/>
+              <path d="M48 64v8"/>
+            </svg>
+          </a>
+        </li>
 
-      <a class="kartu-ruang" href="isi-server.html">
+        <li>
+          <a class="field-link" href="uia.html">
+            <span class="field-no">03</span>
+            <h3>Halaman UIA</h3>
+            <p>
+              Petugas menjalankan agregasi di server, membuka kunci rekap dan kunci laporan secara terpisah
+              di perangkat sendiri, melihat rekap (angka &lt; 3 ditulis “&lt; 3”), dan membaca isi laporan.
+            </p>
+            <svg class="glyph" viewBox="0 0 96 96" aria-hidden="true">
+              <path d="M14 80h68M14 16v64"/>
+              <rect x="24" y="48" width="12" height="32"/>
+              <rect x="44" y="28" width="12" height="52"/>
+              <rect x="64" y="38" width="12" height="42"/>
+            </svg>
+          </a>
+        </li>
+
+        <li>
+          <a class="field-link" href="isi-server.html">
+            <span class="field-no">04</span>
+            <h3>Halaman Isi Server</h3>
+            <p>
+              Menampilkan tabel basis data SQLite apa adanya untuk membuktikan kepada penguji bahwa
+              administrator server hanya melihat deretan ciphertext tanpa kategori, unit, atau uraian polos.
+            </p>
+            <svg class="glyph" viewBox="0 0 96 96" aria-hidden="true">
+              <rect x="14" y="18" width="68" height="24" rx="3"/>
+              <rect x="14" y="54" width="68" height="24" rx="3"/>
+              <circle cx="28" cy="30" r="3"/>
+              <circle cx="28" cy="66" r="3"/>
+              <path d="M42 30h28M42 66h28"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="bagian" aria-labelledby="judul-spek">
+      <svg class="dial-svg dial-sec" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+        <g class="dial-ring" data-dir="-1" data-speed="0.05" data-base="15" transform="rotate(15 300 300)">
+          <circle cx="300" cy="300" r="268" class="ring-line"/>
+          <circle cx="300" cy="300" r="236" class="ring-dash"/>
+          <circle cx="300" cy="300" r="172" class="ring-fill"/>
+          <path class="ring-accent" d="M300 32v20 M568 300h-20 M300 568v-20 M32 300h20"/>
+        </g>
+        <g class="dial-ring" data-dir="1" data-speed="0.1" data-base="-10" transform="rotate(-10 300 300)">
+          <circle cx="300" cy="300" r="118" class="ring-line"/>
+          <rect x="293" y="182" width="14" height="22" rx="2" class="ring-notch"/>
+          <rect x="293" y="182" width="14" height="22" rx="2" class="ring-notch" transform="rotate(90 300 300)"/>
+          <rect x="293" y="182" width="14" height="22" rx="2" class="ring-notch" transform="rotate(180 300 300)"/>
+          <rect x="293" y="182" width="14" height="22" rx="2" class="ring-notch" transform="rotate(270 300 300)"/>
+        </g>
+      </svg>
+
+      <div class="about-grid">
         <div>
-          <span class="pil" style="margin-bottom: 0.7rem;">S1 · Zero Plaintext</span>
-          <h2>Sudut Pandang Server</h2>
-          <p>Tunjukkan kepada penguji isi tabel SQLite apa adanya: hanya deretan ciphertext Paillier dan AES-GCM yang tidak dapat dibaca.</p>
+          <span class="sec-eyebrow">Ringkasan Arsitektur</span>
+          <h2 id="judul-spek">Kunci Privat Tidak Pernah Ada di Server</h2>
+          <p class="keterangan">
+            Pada sistem pelaporan biasa, data harus dibuka saat server menghitung rekap per kategori atau unit.
+            Pada prototipe ini, sifat homomorfik Paillier membuat perkalian ciphertext menghasilkan penjumlahan isi,
+            sehingga server tidak memerlukan kunci privat untuk menyusun rekap.
+          </p>
+          <p class="keterangan">
+            Buka halaman Pelapor, UIA, dan Isi Server di tab berbeda saat presentasi agar kunci di halaman UIA
+            tetap tersimpan di memori browser selama demo berlangsung.
+          </p>
         </div>
-        <span class="tautan-buka">Buka Isi Server →</span>
-      </a>
+
+        <dl class="facts">
+          <div>
+            <dt>Enkripsi Rekap</dt>
+            <dd>Paillier 3072-bit · Packing 1.000 counter ke 6 ciphertext</dd>
+          </div>
+          <div>
+            <dt>Enkripsi Uraian</dt>
+            <dd>ECDH P-256 + HKDF-SHA-256 + AES-GCM 256-bit</dd>
+          </div>
+          <div>
+            <dt>Privasi Angka Kecil (S8)</dt>
+            <dd>Nilai di bawah 3 (termasuk 0) ditampilkan sebagai “&lt; 3”</dd>
+          </div>
+          <div>
+            <dt>Target Kecepatan (S10)</dt>
+            <dd>Enkripsi ≤ 3 detik di laptop · Periode demo <code>202701</code></dd>
+          </div>
+        </dl>
+      </div>
     </section>
   </main>
 
   <footer class="kaki">
-    <span>Prototipe Penelitian SemPro WBS · S1 Teknik Komputer, Telkom University</span>
-    <span>Buka lewat <code>http://localhost:8000</code> · 100% Luring · Data Sintetis</span>
+    <span>Prototipe SemPro WBS · S1 Teknik Komputer · Telkom University</span>
+    <span>Data Sintetis · http://localhost:8000</span>
   </footer>
 
   <script>
     (function () {
       var btn = document.getElementById("tombol-tema");
-      var teks = document.getElementById("teks-tema");
       function sinkron() {
         var terang = document.documentElement.getAttribute("data-tema") === "terang";
         btn.setAttribute("aria-pressed", terang ? "true" : "false");
-        teks.textContent = terang ? "Gelap" : "Terang";
+        btn.setAttribute("aria-label", terang ? "Ganti ke mode gelap" : "Ganti ke mode terang");
       }
       btn.addEventListener("click", function () {
         var terang = document.documentElement.getAttribute("data-tema") === "terang";
         if (terang) {
           document.documentElement.removeAttribute("data-tema");
-          localStorage.setItem("wbs-tema-v4", "gelap");
+          localStorage.setItem("wbs-tema-v6", "gelap");
         } else {
           document.documentElement.setAttribute("data-tema", "terang");
-          localStorage.setItem("wbs-tema-v4", "terang");
+          localStorage.setItem("wbs-tema-v6", "terang");
         }
         sinkron();
       });
       sinkron();
+
+      // Putar cincin brankas secara kontinu (halus) + tambahan saat halaman di-scroll.
+      var rings = document.querySelectorAll(".dial-ring");
+      if (rings.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var mulai = performance.now();
+        function animasi(waktu) {
+          if (!document.hidden) {
+            var detik = (waktu - mulai) / 1000;
+            var y = window.scrollY || 0;
+            rings.forEach(function (g) {
+              var dir = Number(g.dataset.dir || 1);
+              var speed = Number(g.dataset.speed || 0.08);
+              var base = Number(g.dataset.base || 0);
+              var sudut = base + (detik * (speed * 42) + y * speed) * dir;
+              g.setAttribute("transform", "rotate(" + sudut.toFixed(2) + " 300 300)");
+            });
+          }
+          requestAnimationFrame(animasi);
+        }
+        requestAnimationFrame(animasi);
+      }
     })();
   </script>
 </body>

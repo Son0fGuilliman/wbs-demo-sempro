@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Isi Server · WBS SemPro</title>
+  <title>Isi Server · WBS Demo SemPro</title>
   <link rel="icon" href="data:,">
   <script>
     (function () {
-      if (localStorage.getItem("wbs-tema-v4") === "terang") {
+      if (localStorage.getItem("wbs-tema-v6") === "terang") {
         document.documentElement.setAttribute("data-tema", "terang");
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/gaya.css?v=6">
+  <link rel="stylesheet" href="css/gaya.css?v=12">
 </head>
 <body>
   <a class="lompat" href="#konten-utama">Langsung ke isi utama</a>
@@ -32,81 +32,102 @@
       </ul>
 
       <div class="nav-aksi">
-        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode terang atau gelap" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode gelap atau terang" aria-pressed="false" title="Ganti tema">
+          <svg class="ikon-matahari" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-          <span id="teks-tema">Terang</span>
+          <svg class="ikon-bulan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
         </button>
       </div>
     </div>
   </nav>
 
+  <!-- Latar khusus Isi Server: Rak Server 3-Susun + Ikon Mata Dicoret (Zero Plaintext) -->
+  <svg class="dial-svg dial-latar" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="dial-glass" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f87171" stop-opacity="0.03"/>
+        <stop offset="70%" stop-color="#c81e2b" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#fecaca" stop-opacity="0.22"/>
+      </radialGradient>
+    </defs>
+    <!-- Cincin bingkai luar yang berputar halus saat scroll -->
+    <g class="dial-ring" data-dir="1" data-speed="0.05" data-base="6" transform="rotate(6 300 300)">
+      <circle cx="300" cy="300" r="272" class="ring-line"/>
+      <circle cx="300" cy="300" r="248" class="ring-dash"/>
+      <text x="264" y="52" class="ring-text">ZERO READ</text>
+      <text x="256" y="558" class="ring-text">CIPHERTEXT</text>
+    </g>
+    <!-- Tiga susun rak server & ikon mata dicoret yang bergerak halus -->
+    <g class="emblem-gerak">
+      <rect x="164" y="156" width="272" height="76" rx="10" class="ring-fill"/>
+      <circle cx="202" cy="194" r="9" class="ring-accent lampu-hidup"/>
+      <text x="230" y="198" class="ring-text">03FA 91BC 5E07</text>
+
+      <rect x="164" y="256" width="272" height="76" rx="10" class="ring-fill"/>
+      <circle cx="202" cy="294" r="9" class="ring-accent lampu-hidup tunda-1"/>
+      <text x="230" y="298" class="ring-text">C2D8 0A41 77E9</text>
+
+      <rect x="164" y="356" width="272" height="76" rx="10" class="ring-fill"/>
+      <circle cx="202" cy="394" r="9" class="ring-accent lampu-hidup tunda-2"/>
+      <text x="230" y="398" class="ring-text">NO PRIVATE KEY</text>
+
+      <circle cx="428" cy="426" r="56" class="ring-fill"/>
+      <path class="ring-accent" d="M386 426 C400 400 456 400 470 426 C456 452 400 452 386 426 Z"/>
+      <circle cx="428" cy="426" r="12" class="ring-line"/>
+      <path class="ring-accent" d="M394 460 L462 392"/>
+    </g>
+  </svg>
+
   <main id="konten-utama" class="wadah">
-    <header style="margin-bottom: 1.5rem;">
-      <div class="eyebrow">
-        <span class="garis-gradien" aria-hidden="true"></span>
-        <span>Bukti Zero-Plaintext · Inspeksi SQLite Server</span>
+    <header class="kepala-halaman">
+      <span class="sec-eyebrow">04 · Verifikasi Spesifikasi S1 &amp; S3</span>
+      <div class="deret-tombol" style="justify-content: space-between; align-items: flex-end;">
+        <div>
+          <h1>Isi Basis Data Server</h1>
+          <p class="subjudul" style="margin-bottom: 0;">
+            Sumber: <code>GET /api/isi-server</code> · ciphertext dipotong 64 karakter pertama agar ringkas ditampilkan.
+          </p>
+        </div>
+        <button id="tombol-muat-ulang" type="button">Muat ulang data server</button>
       </div>
-      <h1>Isi Basis Data Server</h1>
     </header>
 
     <section class="spanduk-server" aria-label="Keterangan sudut pandang server">
-      <div class="deret-pil" style="margin-bottom: 0.65rem;">
-        <span class="pil pil-kuning"><span class="titik-hidup kuning"></span> Sudut Pandang Administrator</span>
-        <span class="pil pil-ungu">Hanya Ciphertext</span>
-        <span class="pil">Tanpa Kunci Privat</span>
-      </div>
       <strong>Inilah yang dilihat administrator server</strong>
       <p>
-        Server hanya menyimpan deretan ciphertext terenkripsi, tanggal penerimaan tanpa jam,
+        Server hanya menyimpan data terenkripsi (ciphertext), tanggal penerimaan tanpa jam,
         dan status. Tidak ada kolom kategori, unit, uraian polos, identitas pelapor, alamat IP,
         maupun kunci privat di dalam basis data ini.
       </p>
     </section>
 
-    <section class="kartu">
-      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 0.75rem;">
-        <div>
-          <h2 style="margin: 0;">Ringkasan Tabel Server</h2>
-          <p class="keterangan" style="margin: 0.2rem 0 0;">
-            Sumber langsung: <code>GET /api/isi-server</code> · ciphertext dipotong 64 karakter pertama.
-          </p>
-        </div>
-        <button id="tombol-muat-ulang" type="button">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-            <path d="M21 3v5h-5"/>
-          </svg>
-          <span>Muat ulang data server</span>
-        </button>
-      </div>
+    <div id="status-server" class="kotak-pesan" role="status" aria-live="polite">
+      <span class="indikator-proses">Mengambil isi basis data dari server…</span>
+    </div>
 
-      <div id="status-server" class="kotak-pesan" role="status" aria-live="polite">
-        <span class="indikator-proses">Mengambil isi basis data dari server…</span>
+    <section class="ringkasan-angka" aria-label="Ringkasan baris tabel server">
+      <div class="kotak-angka">
+        <span class="label-angka">Total Baris Laporan</span>
+        <span id="jumlah-laporan" class="nilai-angka">0</span>
       </div>
-
-      <div class="ringkasan-angka">
-        <div class="kotak-angka">
-          <span class="label-angka">Total Baris Laporan</span>
-          <span id="jumlah-laporan" class="nilai-angka">0</span>
-        </div>
-        <div class="kotak-angka">
-          <span class="label-angka">Belum Diagregasi</span>
-          <span id="jumlah-belum-agregasi" class="nilai-angka">0</span>
-        </div>
-        <div class="kotak-angka">
-          <span class="label-angka">Baris Hasil Agregasi</span>
-          <span id="jumlah-hasil-agregasi" class="nilai-angka">0</span>
-        </div>
+      <div class="kotak-angka">
+        <span class="label-angka">Belum Diagregasi</span>
+        <span id="jumlah-belum-agregasi" class="nilai-angka">0</span>
+      </div>
+      <div class="kotak-angka">
+        <span class="label-angka">Baris Hasil Agregasi</span>
+        <span id="jumlah-hasil-agregasi" class="nilai-angka">0</span>
       </div>
     </section>
 
-    <section class="kartu" aria-labelledby="judul-hasil-agregasi">
+    <section class="blok-editorial" aria-labelledby="judul-hasil-agregasi">
       <h2 id="judul-hasil-agregasi">Tabel <code>hasil_agregasi</code></h2>
       <p class="keterangan">
-        Hasil perkalian seluruh ciphertext counter pada periode aktif — tetap terenkripsi penuh.
+        Hasil perkalian seluruh ciphertext counter pada periode aktif dalam keadaan tetap terenkripsi.
       </p>
 
       <div class="bungkus-tabel">
@@ -129,8 +150,8 @@
       </div>
     </section>
 
-    <section class="kartu" aria-labelledby="judul-laporan">
-      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 0.55rem;">
+    <section class="blok-editorial" aria-labelledby="judul-laporan">
+      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 10px;">
         <h2 id="judul-laporan" style="margin: 0;">Tabel <code>laporan</code></h2>
         <div class="baris-centang" style="margin: 0;">
           <input id="terbaru-dulu" type="checkbox" checked>
@@ -138,7 +159,7 @@
         </div>
       </div>
       <p class="keterangan">
-        Seluruh counter Paillier dan uraian AES-GCM tersimpan sebagai ciphertext acak.
+        Seluruh counter Paillier dan uraian AES-GCM tersimpan sebagai ciphertext.
       </p>
 
       <div class="bungkus-tabel">
@@ -166,31 +187,50 @@
   </main>
 
   <footer class="kaki">
-    <span>Spesifikasi S1 &amp; S3 · Server tidak dapat membaca isi laporan dan tidak menyimpan identitas pelapor.</span>
-    <span>Mode Inspeksi Administrator</span>
+    <span>Spesifikasi S1 &amp; S3 · Zero Plaintext &amp; Tanpa Identitas Pelapor</span>
+    <span>Inspeksi Basis Data Server</span>
   </footer>
 
   <script>
     (function () {
       var btn = document.getElementById("tombol-tema");
-      var teks = document.getElementById("teks-tema");
       function sinkron() {
         var terang = document.documentElement.getAttribute("data-tema") === "terang";
         btn.setAttribute("aria-pressed", terang ? "true" : "false");
-        teks.textContent = terang ? "Gelap" : "Terang";
+        btn.setAttribute("aria-label", terang ? "Ganti ke mode gelap" : "Ganti ke mode terang");
       }
       btn.addEventListener("click", function () {
         var terang = document.documentElement.getAttribute("data-tema") === "terang";
         if (terang) {
           document.documentElement.removeAttribute("data-tema");
-          localStorage.setItem("wbs-tema-v4", "gelap");
+          localStorage.setItem("wbs-tema-v6", "gelap");
         } else {
           document.documentElement.setAttribute("data-tema", "terang");
-          localStorage.setItem("wbs-tema-v4", "terang");
+          localStorage.setItem("wbs-tema-v6", "terang");
         }
         sinkron();
       });
       sinkron();
+
+      var rings = document.querySelectorAll(".dial-ring");
+      if (rings.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var mulai = performance.now();
+        function animasi(waktu) {
+          if (!document.hidden) {
+            var detik = (waktu - mulai) / 1000;
+            var y = window.scrollY || 0;
+            rings.forEach(function (g) {
+              var dir = Number(g.dataset.dir || 1);
+              var speed = Number(g.dataset.speed || 0.08);
+              var base = Number(g.dataset.base || 0);
+              var sudut = base + (detik * (speed * 42) + y * speed) * dir;
+              g.setAttribute("transform", "rotate(" + sudut.toFixed(2) + " 300 300)");
+            });
+          }
+          requestAnimationFrame(animasi);
+        }
+        requestAnimationFrame(animasi);
+      }
     })();
   </script>
   <script type="module" src="js/isi-server.js?v=6"></script>
