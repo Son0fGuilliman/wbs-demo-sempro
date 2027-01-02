@@ -11,7 +11,7 @@ Demo ini hanya untuk data sintetis.
 | Enkripsi dan dekripsi | `web/js/kripto.js`, `web/js/pekerja.js` | Azmi | Selesai dan lulus uji |
 | Halaman Kunci | `web/kunci.html`, `web/js/kunci.js` | Azmi | Selesai dan tersambung ke server |
 | Server, basis data, data sintetis | `server/`, `skrip/` | Marsell | Selesai dan lulus uji |
-| Halaman Awal, Pelapor, UIA, Isi Server | `web/` | Zacky | Selesai dibuat, menunggu diperiksa Zacky dan uji manual di `tests/uji_alur.md` |
+| Halaman Awal, Pelapor, UIA, Isi Server | `web/` | Zacky | Selesai dibuat dan diperbarui, menunggu uji manual di `tests/uji_alur.md` |
 
 ## Yang perlu dipasang
 

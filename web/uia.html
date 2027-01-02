@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Petugas UIA · WBS SemPro</title>
-  <link rel="icon" href="img/logo-sai-telu.png">
+  <title>Petugas UIA · WBS Demo SemPro</title>
+  <link rel="icon" href="data:,">
   <script>
     (function () {
-      if (localStorage.getItem("wbs-tema-v4") === "terang") {
+      if (localStorage.getItem("wbs-tema-v6") === "terang") {
         document.documentElement.setAttribute("data-tema", "terang");
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/gaya.css?v=5">
+  <link rel="stylesheet" href="css/gaya.css?v=12">
 </head>
 <body>
   <a class="lompat" href="#konten-utama">Langsung ke isi utama</a>
@@ -20,8 +20,7 @@
   <nav class="navigasi" aria-label="Navigasi utama">
     <div class="navigasi-dalam">
       <a class="merek" href="index.html">
-        <img class="logo-sai" src="img/logo-sai-telu.png" alt="Logo SAI Tel-U">
-        <span><strong>SAI</strong><span class="merek-tipis">tel-u · WBS</span></span>
+        <span><strong>WBS</strong> <span class="merek-tipis">Demo SemPro</span></span>
       </a>
 
       <ul>
@@ -33,27 +32,59 @@
       </ul>
 
       <div class="nav-aksi">
-        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode terang atau gelap" aria-pressed="false">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button id="tombol-tema" type="button" class="tombol-ikon-nav" aria-label="Ganti mode gelap atau terang" aria-pressed="false" title="Ganti tema">
+          <svg class="ikon-matahari" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-          <span id="teks-tema">Terang</span>
+          <svg class="ikon-bulan" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
         </button>
       </div>
     </div>
   </nav>
 
+  <!-- Latar khusus UIA: Lensa Dekripsi & Grafik Batang Rekap dengan Ambang k_min = 3 -->
+  <svg class="dial-svg dial-latar" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="dial-glass" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f87171" stop-opacity="0.03"/>
+        <stop offset="70%" stop-color="#c81e2b" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#fecaca" stop-opacity="0.22"/>
+      </radialGradient>
+    </defs>
+    <!-- Cincin lensa luar yang berputar halus saat scroll -->
+    <g class="dial-ring" data-dir="-1" data-speed="0.06" data-base="-12" transform="rotate(-12 300 300)">
+      <circle cx="300" cy="300" r="270" class="ring-line"/>
+      <circle cx="300" cy="300" r="240" class="ring-dash"/>
+      <path class="ring-accent" d="M300 30v16 M570 300h-16 M300 570v-16 M30 300h16"/>
+      <text x="268" y="54" class="ring-text">DEKRIPSI</text>
+      <text x="274" y="556" class="ring-text">K_MIN=3</text>
+    </g>
+    <!-- Lensa analitik & grafik batang yang melayang halus -->
+    <g class="emblem-gerak">
+      <circle cx="286" cy="286" r="168" class="ring-fill"/>
+      <circle cx="286" cy="286" r="146" class="ring-line"/>
+      <path class="ring-accent" d="M406 406 L486 486" stroke-width="14"/>
+      <path class="ring-line" d="M398 414 L478 494" stroke-width="2"/>
+      <path class="ring-line" d="M180 364 H392"/>
+      <rect x="196" y="308" width="32" height="56" rx="3" class="ring-notch"/>
+      <rect x="244" y="244" width="32" height="120" rx="3" class="ring-fill"/>
+      <rect x="292" y="204" width="32" height="160" rx="3" class="ring-fill"/>
+      <rect x="340" y="334" width="32" height="30" rx="3" class="ring-dash"/>
+      <path class="ring-accent lampu-hidup" stroke-dasharray="6 6" d="M174 328 H398"/>
+      <text x="342" y="320" class="ring-text">&lt; 3</text>
+    </g>
+  </svg>
+
   <main id="konten-utama" class="wadah">
-    <header style="margin-bottom: 1.5rem;">
-      <div class="eyebrow">
-        <span class="garis-gradien" aria-hidden="true"></span>
-        <span>Unit Audit Internal · Dekripsi Lokal di Browser</span>
-      </div>
-      <h1>Dashboard Petugas UIA</h1>
-      <p class="subjudul" style="margin-bottom: 1rem;">
-        Buka kedua berkas kunci secara terpisah di perangkat Anda, jalankan agregasi ciphertext
-        di server, pantau grafik rekap (nilai &lt; 3 disamarkan), dan baca isi laporan.
+    <header class="kepala-halaman">
+      <span class="sec-eyebrow">03 · Petugas UIA · Dekripsi Lokal di Browser</span>
+      <h1>Halaman Petugas UIA</h1>
+      <p class="subjudul" style="margin-bottom: 14px;">
+        Buka kedua berkas kunci secara terpisah di perangkat Anda, jalankan agregasi di server,
+        lihat rekap per kategori dan unit, lalu baca isi laporan satu per satu.
       </p>
 
       <div class="deret-pil">
@@ -65,30 +96,27 @@
           <span id="titik-laporan" class="titik-hidup kuning"></span>
           <span id="teks-status-laporan">Kunci Laporan: Terkunci</span>
         </span>
-        <span class="pil pil-ungu">Kunci Privat Tidak Pernah ke Server</span>
       </div>
 
-      <div id="status-server" class="kotak-pesan" role="status" aria-live="polite">
+      <div id="status-server" class="kotak-pesan" role="status" aria-live="polite" style="margin-bottom: 0;">
         <span class="indikator-proses">Memeriksa sambungan server…</span>
       </div>
     </header>
 
-    <section aria-labelledby="judul-kunci" class="grid-dua">
-      <article class="kartu">
-        <div class="deret-pil" style="margin-bottom: 0.55rem;">
-          <span class="pil pil-ungu">Kunci 01 · Paillier Rekap</span>
-        </div>
+    <section aria-labelledby="judul-kunci" class="grid-dua" style="margin-bottom: 40px;">
+      <article>
+        <span class="sec-eyebrow">Kunci 01 · Paillier</span>
         <h2 id="judul-kunci">Buka Kunci Rekap</h2>
-        <p class="keterangan">Membuka hasil penjumlahan per kategori dan unit tanpa membuka isi uraian.</p>
+        <p class="keterangan">Membuka hasil penjumlahan per kategori dan per unit tanpa membaca uraian.</p>
 
-        <form id="form-kunci-rekap" novalidate>
+        <form id="form-kunci-rekap" novalidate style="margin-top: 16px;">
           <div class="bidang">
             <label for="berkas-rekap">Berkas kunci rekap (<code>rekap.kunci.json</code>)</label>
             <input id="berkas-rekap" type="file" accept=".json,application/json" required>
           </div>
           <div class="bidang">
             <label for="sandi-rekap">Passphrase kunci rekap</label>
-            <input id="sandi-rekap" type="password" required autocomplete="off" placeholder="Masukkan passphrase kunci rekap…">
+            <input id="sandi-rekap" type="password" required autocomplete="off" placeholder="Masukkan passphrase kunci rekap">
           </div>
           <div class="baris-centang">
             <input id="tampil-sandi-rekap" type="checkbox">
@@ -96,7 +124,7 @@
           </div>
           <div class="deret-tombol">
             <button id="tombol-buka-rekap" type="submit">Buka kunci rekap</button>
-            <button id="tombol-tutup-rekap" type="button" class="tombol-kaca" hidden>
+            <button id="tombol-tutup-rekap" type="button" class="tombol-sekunder" hidden>
               Tutup sesi
             </button>
           </div>
@@ -105,21 +133,19 @@
         <div id="pesan-kunci-rekap" class="kotak-pesan" role="status" aria-live="polite"></div>
       </article>
 
-      <article class="kartu">
-        <div class="deret-pil" style="margin-bottom: 0.55rem;">
-          <span class="pil pil-ungu">Kunci 02 · ECDH Laporan</span>
-        </div>
+      <article>
+        <span class="sec-eyebrow">Kunci 02 · ECDH</span>
         <h2>Buka Kunci Laporan</h2>
-        <p class="keterangan">Membuka uraian masing-masing laporan yang dipilih dari daftar masuk.</p>
+        <p class="keterangan">Membuka teks uraian masing-masing laporan dari daftar laporan masuk.</p>
 
-        <form id="form-kunci-laporan" novalidate>
+        <form id="form-kunci-laporan" novalidate style="margin-top: 16px;">
           <div class="bidang">
             <label for="berkas-laporan">Berkas kunci laporan (<code>laporan.kunci.json</code>)</label>
             <input id="berkas-laporan" type="file" accept=".json,application/json" required>
           </div>
           <div class="bidang">
             <label for="sandi-laporan">Passphrase kunci laporan</label>
-            <input id="sandi-laporan" type="password" required autocomplete="off" placeholder="Masukkan passphrase kunci laporan…">
+            <input id="sandi-laporan" type="password" required autocomplete="off" placeholder="Masukkan passphrase kunci laporan">
           </div>
           <div class="baris-centang">
             <input id="tampil-sandi-laporan" type="checkbox">
@@ -127,7 +153,7 @@
           </div>
           <div class="deret-tombol">
             <button id="tombol-buka-laporan" type="submit">Buka kunci laporan</button>
-            <button id="tombol-tutup-laporan" type="button" class="tombol-kaca" hidden>
+            <button id="tombol-tutup-laporan" type="button" class="tombol-sekunder" hidden>
               Tutup sesi
             </button>
           </div>
@@ -137,104 +163,98 @@
       </article>
     </section>
 
-    <section class="kartu kartu-sorot" aria-labelledby="judul-agregasi">
-      <div class="deret-tombol" style="justify-content: space-between;">
+    <section class="blok-editorial" aria-labelledby="judul-agregasi">
+      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 10px;">
         <div>
-          <h2 id="judul-agregasi" style="margin-bottom: 0.25rem;">Agregasi &amp; Grafik Rekap</h2>
-          <p class="keterangan" style="margin: 0;">
-            Server mengalikan seluruh ciphertext laporan baru tanpa kunci privat.
-            Nilai di bawah 3 (termasuk 0) otomatis ditulis <strong>&lt; 3</strong>.
-          </p>
+          <span class="sec-eyebrow">Agregasi Server &amp; Rekap</span>
+          <h2 id="judul-agregasi">Agregasi dan Rekap Laporan</h2>
         </div>
         <div class="deret-tombol">
-          <button id="tombol-agregasi" type="button">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <polygon points="5 3 19 12 5 21 5 3"/>
-            </svg>
-            <span>Jalankan Agregasi di Server</span>
-          </button>
-          <button id="tombol-muat-rekap" type="button" class="tombol-kaca">
-            Muat ulang rekap
-          </button>
+          <button id="tombol-agregasi" type="button">Jalankan Agregasi di Server</button>
+          <button id="tombol-muat-rekap" type="button" class="tombol-sekunder">Muat ulang rekap</button>
         </div>
       </div>
-
-      <div id="pesan-agregasi" class="kotak-pesan" role="status" aria-live="polite"></div>
-    </section>
-
-    <section id="ringkasan-rekap" class="ringkasan-angka" aria-label="Ringkasan angka rekap" hidden>
-      <div class="kotak-angka">
-        <span class="label-angka">Periode Aktif</span>
-        <span id="rekap-periode" class="nilai-angka">-</span>
-      </div>
-      <div class="kotak-angka">
-        <span class="label-angka">Total Teragregasi</span>
-        <span id="rekap-total" class="nilai-angka">-</span>
-      </div>
-      <div class="kotak-angka">
-        <span class="label-angka">Waktu Dekripsi Rekap</span>
-        <span id="rekap-waktu" class="nilai-angka">-</span>
-      </div>
-      <div class="kotak-angka">
-        <span class="label-angka">Batas Privasi (S8)</span>
-        <span id="rekap-kmin" class="nilai-angka">-</span>
-      </div>
-    </section>
-
-    <section id="wadah-rekap" class="kartu" hidden>
-      <h3>Rekap per Kategori</h3>
-      <div class="bungkus-tabel" style="margin-bottom: 1.85rem;">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Kategori</th>
-              <th scope="col" class="sel-grafik">Proporsi Visual</th>
-              <th scope="col" class="rata-kanan">Jumlah</th>
-            </tr>
-          </thead>
-          <tbody id="tabel-rekap-kategori"></tbody>
-        </table>
-      </div>
-
-      <h3>Rekap per Unit (200 Unit)</h3>
       <p class="keterangan">
-        Unit yang mencapai <strong>3 laporan atau lebih</strong> tampil lebih dulu di bagian atas.
-        Unit di bawah 3 ditampilkan sebagai <strong>&lt; 3</strong> tanpa membedakan 0, 1, dan 2.
+        Server mengalikan ciphertext laporan baru tanpa kunci privat. Angka di bawah 3 (termasuk 0) ditampilkan sebagai <strong>&lt; 3</strong>.
       </p>
 
-      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 1rem;">
-        <div style="flex: 1 1 16rem; max-width: 24rem;">
-          <label for="saring-rekap-unit">Cari unit pada tabel rekap</label>
-          <input id="saring-rekap-unit" type="search" placeholder="Contoh: Unit 007…" autocomplete="off">
-        </div>
-        <div class="pil-kategori-grup" role="group" aria-label="Filter tampilan unit" style="margin-bottom: 0; align-self: end;">
-          <button id="filter-semua" type="button" class="pil-pilih" aria-pressed="true">Semua (200)</button>
-          <button id="filter-tampil" type="button" class="pil-pilih" aria-pressed="false">Tampil Angka (≥ 3)</button>
-          <button id="filter-kecil" type="button" class="pil-pilih" aria-pressed="false">Disamarkan (&lt; 3)</button>
-        </div>
-      </div>
+      <div id="pesan-agregasi" class="kotak-pesan" role="status" aria-live="polite"></div>
 
-      <div class="bungkus-tabel">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Unit</th>
-              <th scope="col" class="sel-grafik">Proporsi Visual</th>
-              <th scope="col" class="rata-kanan">Jumlah</th>
-            </tr>
-          </thead>
-          <tbody id="tabel-rekap-unit"></tbody>
-        </table>
+      <section id="ringkasan-rekap" class="ringkasan-angka" aria-label="Ringkasan angka rekap" hidden>
+        <div class="kotak-angka">
+          <span class="label-angka">Periode Aktif</span>
+          <span id="rekap-periode" class="nilai-angka">-</span>
+        </div>
+        <div class="kotak-angka">
+          <span class="label-angka">Total Teragregasi</span>
+          <span id="rekap-total" class="nilai-angka">-</span>
+        </div>
+        <div class="kotak-angka">
+          <span class="label-angka">Waktu Dekripsi</span>
+          <span id="rekap-waktu" class="nilai-angka">-</span>
+        </div>
+        <div class="kotak-angka">
+          <span class="label-angka">Batas Privasi (S8)</span>
+          <span id="rekap-kmin" class="nilai-angka">-</span>
+        </div>
+      </section>
+
+      <div id="wadah-rekap" hidden>
+        <h3 style="margin-top: 28px;">Rekap per Kategori</h3>
+        <div class="bungkus-tabel" style="margin-bottom: 36px;">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Kategori</th>
+                <th scope="col" class="sel-grafik">Proporsi</th>
+                <th scope="col" class="rata-kanan">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-rekap-kategori"></tbody>
+          </table>
+        </div>
+
+        <h3>Rekap per Unit (200 Unit)</h3>
+        <p class="keterangan">
+          Unit yang mencapai <strong>3 laporan atau lebih</strong> ditampilkan lebih dulu di atas.
+          Unit di bawah 3 ditulis <strong>&lt; 3</strong> tanpa membedakan 0, 1, dan 2.
+        </p>
+
+        <div class="deret-tombol" style="justify-content: space-between; margin: 16px 0;">
+          <div style="flex: 1 1 16rem; max-width: 24rem;">
+            <label for="saring-rekap-unit">Cari unit pada tabel rekap</label>
+            <input id="saring-rekap-unit" type="search" placeholder="Contoh: Unit 007" autocomplete="off">
+          </div>
+          <div class="pil-kategori-grup" role="group" aria-label="Filter tampilan unit" style="margin-bottom: 0; align-self: end;">
+            <button id="filter-semua" type="button" class="pil-pilih" aria-pressed="true">Semua (200)</button>
+            <button id="filter-tampil" type="button" class="pil-pilih" aria-pressed="false">Tampil Angka (≥ 3)</button>
+            <button id="filter-kecil" type="button" class="pil-pilih" aria-pressed="false">Disamarkan (&lt; 3)</button>
+          </div>
+        </div>
+
+        <div class="bungkus-tabel">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Unit</th>
+                <th scope="col" class="sel-grafik">Proporsi</th>
+                <th scope="col" class="rata-kanan">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-rekap-unit"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section class="kartu" aria-labelledby="judul-daftar-laporan">
-      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 0.7rem;">
+    <section class="blok-editorial" aria-labelledby="judul-daftar-laporan">
+      <div class="deret-tombol" style="justify-content: space-between; margin-bottom: 10px;">
         <div>
-          <h2 id="judul-daftar-laporan" style="margin-bottom: 0.15rem;">Daftar Laporan Masuk</h2>
+          <span class="sec-eyebrow">Pembacaan Uraian</span>
+          <h2 id="judul-daftar-laporan" style="margin-bottom: 4px;">Daftar Laporan Masuk</h2>
           <p id="ringkasan-daftar" class="keterangan" style="margin: 0;">Memuat daftar laporan…</p>
         </div>
-        <button id="tombol-muat-laporan" type="button" class="tombol-kaca tombol-kecil">
+        <button id="tombol-muat-laporan" type="button" class="tombol-sekunder tombol-kecil">
           Muat ulang daftar
         </button>
       </div>
@@ -243,12 +263,12 @@
 
       <article id="panel-uraian" class="kotak-uraian" hidden>
         <div class="deret-tombol" style="justify-content: space-between;">
-          <h3 id="judul-uraian" tabindex="-1" style="margin: 0;">Dokumen Laporan Terdekripsi</h3>
-          <button id="tombol-tutup-uraian" type="button" class="tombol-kaca tombol-kecil">
+          <h3 id="judul-uraian" tabindex="-1" style="margin: 0;">Isi Laporan Terdekripsi</h3>
+          <button id="tombol-tutup-uraian" type="button" class="tombol-sekunder tombol-kecil">
             Tutup laporan
           </button>
         </div>
-        <div class="deret-pil" style="margin: 0.75rem 0 0.5rem;">
+        <div class="deret-pil" style="margin: 14px 0 6px;">
           <span class="pil pil-ungu">Kategori: <span id="uraian-kategori">-</span></span>
           <span class="pil pil-hijau">Unit: <span id="uraian-unit">-</span></span>
           <span class="pil">ID: <code id="uraian-id">-</code></span>
@@ -256,7 +276,7 @@
         <div id="uraian-teks" class="teks-uraian"></div>
       </article>
 
-      <div class="bungkus-tabel" style="margin-top: 1rem;">
+      <div class="bungkus-tabel" style="margin-top: 18px;">
         <table>
           <thead>
             <tr>
@@ -278,33 +298,52 @@
   </main>
 
   <footer class="kaki">
-    <span>Demo SemPro WBS · Kunci privat hanya berada di memori browser selama tab ini dibuka.</span>
+    <span>Kunci Privat Hanya di Memori Browser Selama Tab Dibuka</span>
     <span>Kunci Rekap ≠ Kunci Laporan</span>
   </footer>
 
   <script>
     (function () {
       var btn = document.getElementById("tombol-tema");
-      var teks = document.getElementById("teks-tema");
       function sinkron() {
         var terang = document.documentElement.getAttribute("data-tema") === "terang";
         btn.setAttribute("aria-pressed", terang ? "true" : "false");
-        teks.textContent = terang ? "Gelap" : "Terang";
+        btn.setAttribute("aria-label", terang ? "Ganti ke mode gelap" : "Ganti ke mode terang");
       }
       btn.addEventListener("click", function () {
         var terang = document.documentElement.getAttribute("data-tema") === "terang";
         if (terang) {
           document.documentElement.removeAttribute("data-tema");
-          localStorage.setItem("wbs-tema-v4", "gelap");
+          localStorage.setItem("wbs-tema-v6", "gelap");
         } else {
           document.documentElement.setAttribute("data-tema", "terang");
-          localStorage.setItem("wbs-tema-v4", "terang");
+          localStorage.setItem("wbs-tema-v6", "terang");
         }
         sinkron();
       });
       sinkron();
+
+      var rings = document.querySelectorAll(".dial-ring");
+      if (rings.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var mulai = performance.now();
+        function animasi(waktu) {
+          if (!document.hidden) {
+            var detik = (waktu - mulai) / 1000;
+            var y = window.scrollY || 0;
+            rings.forEach(function (g) {
+              var dir = Number(g.dataset.dir || 1);
+              var speed = Number(g.dataset.speed || 0.08);
+              var base = Number(g.dataset.base || 0);
+              var sudut = base + (detik * (speed * 42) + y * speed) * dir;
+              g.setAttribute("transform", "rotate(" + sudut.toFixed(2) + " 300 300)");
+            });
+          }
+          requestAnimationFrame(animasi);
+        }
+        requestAnimationFrame(animasi);
+      }
     })();
   </script>
-  <script type="module" src="js/uia.js?v=4"></script>
+  <script type="module" src="js/uia.js?v=6"></script>
 </body>
 </html>
